@@ -25,6 +25,19 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 3-4 reference adapters in `adapters/`: Semgrep, OpenSSF Scorecard, Lighthouse, npm audit / osv-scanner
 - GitHub Action template at `bootstrap/github-action-saf.yml`
 
+## [3.2.0] - 2026-04-25
+
+### Added
+- First two public case studies in `examples/`, demonstrating SAF audits on real AI-native systems:
+  - `examples/ai-builder-os-2026-04/`: agentic system for idea-to-deploy automation. Score: 47/100 (Beta tier). 27 findings across 6 axes (mobile excluded). Highlights production-hardened agent loop versus operational hygiene gap pattern
+  - `examples/atlas-nexus-2026-04/`: AI-native personal knowledge platform with multi-stage LLM processing (enrichment, ranking, synthesis, insights). Score: 38.6/100 (Beta tier). 25 findings. Surfaces AI-specific risks (prompt injection, unbounded LLM cost exposure) that traditional security frameworks do not cover
+- Both case studies follow strict redaction policy: no file paths, no code snippets, no specific vulnerabilities, no vendor service names, no credentials. Outputs include executive summary, per-axis scores with rationale, heatmap, findings summary, action plan, audit method statement
+- `examples/README.md` documents the redaction checklist for future contributors
+
+### Notes
+- The case studies demonstrate dogfooding: SAF v3.1 was used to audit two real AI-native systems by the framework author. They serve as the public hero examples for the framework launch
+- Future case studies (community-contributed or anonymized OSS audits) follow the same redaction policy
+
 ## [3.1.0] - 2026-04-25
 
 ### Added
@@ -89,7 +102,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 4 consolidated deliverables (executive summary, heatmap, findings matrix CSV, action plan)
 - Historical tracking in `metrics.jsonl` for time-based diffing
 
-[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/aadedavid/software-audit-framework/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/aadedavid/software-audit-framework/compare/v1.0.0...v2.0.0
