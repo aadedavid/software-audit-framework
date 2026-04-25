@@ -1,0 +1,2 @@
+id,audit_type,dimension,title,evidence_ids,severity,impact,effort,probability,priority_score,fix_summary,owner,status,created_at,closed_at,target_date
+F-000,quality,ISO25010.Maintainability,Example row (remove when filling in),E-001;E-002,high,4,2,4,48,Describe fix here,,open,YYYY-MM-DD,,YYYY-MM-DD
