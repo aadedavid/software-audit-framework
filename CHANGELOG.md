@@ -25,6 +25,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 3-4 reference adapters in `adapters/`: Semgrep, OpenSSF Scorecard, Lighthouse, npm audit / osv-scanner
 - GitHub Action template at `bootstrap/github-action-saf.yml`
 
+## [3.3.0] - 2026-04-25
+
+### Added
+- `docs/comparison.md`: honest comparison of SAF against 12 tools and standards in the audit ecosystem (SonarQube, CodeQL, Semgrep / Opengrep, Snyk, Mend, Checkmarx, CAST Highlight, Lighthouse, DORA / Four Keys, OpenSSF Scorecard, SLSA, ISO/IEC 25010, IFPUG / COSMIC). Frames SAF as the orchestration and judgment layer above existing scanners, with a "Pairs with SAF as" column making the relationship concrete
+- `docs/launch/show-hn.md`: Show HN submission draft with frontmatter (recommended day/time, title, URL), 4-paragraph body, and a Q and A section preparing answers for the most likely community pushback (SonarQube diff, 12-axis rationale, AI-runnable angle, Beta honesty, v4 timeline, MIT vs AGPL)
+- `docs/launch/twitter-thread.md`: 12-tweet thread under 280 chars each, leading with the tagline and walking through problem, differentiation, 12 axes, scoring formula, anti-comparison disclaimer, case studies, version honesty, dual audience, reviewer era, AI-runnable angle, and a CTA. Includes posting tips
+- `docs/launch/linkedin-post.md`: 350-word post for engineering leaders, opening with the strategic question framing
+- `docs/launch/devto-article.md`: 1500-2500 word long-form launch article with hook, fragmentation problem, 12-axis walkthrough, atlas-nexus case study summary, dual audience framing, AI-native era argument, and roadmap. ASCII matrix included
+- `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`, `.github/PULL_REQUEST_TEMPLATE.md`: community contribution templates aligned with the framework's redaction policy and standards alignment checklist
+- `docs/_internal/repo-metadata.md`: operational note with the description, homepage, and 20 GitHub topics to apply manually via the UI or with an admin-scope token (the standard contents-only PAT cannot edit repo metadata)
+- `docs/_internal/release-notes.md`: pre-written GitHub Releases page bodies for v3.1.0 and v3.2.0, ready to paste into the Releases UI when promoting tags
+
+### Changed
+- `CONTRIBUTING.md` fully rewritten in English (was Portuguese in initial public release). Updated repo URL, removed emojis from priority lists, added redaction checklist for case study contributions, added discussion forum guidance
+
+### Notes
+- Distribution and GTM material is now in the repo as transparent operational artifacts. The `docs/launch/` drafts are templates for the maintainer to use when publishing on Show HN, Twitter, LinkedIn, dev.to. Community contributors can reference them when proposing related coverage
+- `docs/_internal/` contains notes that need to be applied manually via GitHub UI; once applied, the corresponding files can be moved to `docs/operations/` as historical record
+
 ## [3.2.0] - 2026-04-25
 
 ### Added
@@ -102,7 +121,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 4 consolidated deliverables (executive summary, heatmap, findings matrix CSV, action plan)
 - Historical tracking in `metrics.jsonl` for time-based diffing
 
-[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.2.0...HEAD
+[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/aadedavid/software-audit-framework/compare/v2.0.0...v3.0.0
