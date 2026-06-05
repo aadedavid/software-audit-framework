@@ -4,6 +4,8 @@ The software audit ecosystem is not short of tools. SonarQube scans code quality
 
 SAF occupies a different layer. Its input is the evidence those tools produce - plus artifacts, interviews, and repository data that no single scanner touches. Its output is a single explainable readiness score across 12 axes, a prioritized risk register ordered by ROI, and a tier label that an engineering leader or acquirer can act on. The framing matters: tools generate signals. SAF generates judgment.
 
+Since the framework's first release, the audit ecosystem has expanded to include a new class of tools focused on AI and agent observability. Tools like DeepEval, Langfuse, Braintrust, and AgentDojo address eval coverage, production tracing, regression pipelines, and security benchmarking for LLM-based systems. The matrix below has been extended to include these tools alongside the original twelve.
+
 ---
 
 ## At-a-glance matrix
@@ -22,6 +24,10 @@ SAF occupies a different layer. Its input is the evidence those tools produce - 
 | SLSA framework | Supply chain | Provenance levels 1-4 | Yes (attestations) | Partial | No (supply chain) | Apache-2 | Supply chain evidence for Security axis |
 | ISO/IEC 25010 | Standard | Quality model (8 characteristics) | N/A - standard | N/A | Yes (model only) | ISO (paid standard) | Quality axis rubric basis |
 | IFPUG / COSMIC | Standard | Function Point sizing | N/A - standard | N/A | No (size only) | Paid certifications | Complexity axis sizing reference |
+| DeepEval | AI/agent evaluation | 50+ LLM eval metrics (faithfulness, hallucination, bias, toxicity, agent tracing) | Yes (pass/fail per metric) | Yes (pytest-native) | No (LLM/agent only) | Apache-2 | Evidence feed-in for `/audit-ai-readiness` AI-3 and AI-5 |
+| Langfuse | LLM observability | Production traces, prompt versioning, cost tracking, user feedback, dataset eval | Yes (trace per call) | Partial (SDK + API) | No (LLM/agent only) | MIT (self-hostable) | Evidence feed-in for `/audit-ai-readiness` AI-5 and `/audit-scalability` |
+| Braintrust | LLM observability + eval pipeline | Production trace to eval dataset conversion, LLM/code/human scoring, AI Loop scorer generation | Yes (trace becomes regression test) | Yes (SDK) | No (LLM/agent only) | Commercial with open eval primitives | Evidence pipeline for `/audit-ai-readiness` AI-5 and AI-8 |
+| AgentDojo | Agent security benchmark | 97 realistic tasks, 629 security test cases (prompt injection attacks/defenses) | Yes (attack success rate) | Yes (benchmark runner) | No (agent security only) | Open source | Evidence feed-in for `/audit-ai-readiness` AI-4 |
 | **SAF** | **System (12 axes)** | **0-100 unified score** | **Yes (E-NNN catalog)** | **Yes (AI-native)** | **Yes** | **MIT** | **Orchestration + judgment layer** |
 
 ---
@@ -124,6 +130,38 @@ IFPUG Function Point Analysis and COSMIC Function Points are ISO-standardized me
 
 ---
 
+### DeepEval
+
+DeepEval is an open-source LLM evaluation framework that provides 50+ metrics for testing the output quality of language models and AI agents, including faithfulness (RAG grounding), answer relevancy, hallucination detection, bias, toxicity, and multi-step agent tracing. It integrates as a pytest plugin, meaning eval runs look like unit tests and fit naturally into CI pipelines. Engineers can define custom metrics using LLM-as-judge patterns or deterministic scorers depending on the dimension. DeepEval is well suited to teams building RAG applications or autonomous agents who need systematic pass/fail eval coverage before shipping. It does not address production observability, prompt versioning, cost tracking, or security robustness against adversarial inputs - it is an offline/pre-deployment evaluation layer, not a runtime one.
+
+**Where SAF pairs with DeepEval:** DeepEval metric results serve as evidence for the `/audit-ai-readiness` skill's AI-3 sub-dimension (safety-as-code, automated guardrail verification) and AI-5 (eval observability). SAF maps each failing metric to a numbered evidence item and contextualizes it against the system's declared risk tolerance and use-case classification.
+
+---
+
+### Langfuse
+
+Langfuse is an open-source LLM observability platform that records every call to a language model in production as a structured trace, capturing prompt versions, token counts, latency, cost, and optional user feedback. It supports prompt versioning so teams can compare response quality across prompt iterations using the same trace dataset, and it includes a dataset-based eval runner for converting production traces into regression suites. Langfuse can be self-hosted under the MIT license or used as a managed SaaS. It is the right tool when a team needs to debug a production quality regression, audit cost attribution per feature, or build a feedback loop from real users into the eval dataset. It does not evaluate model safety or robustness systematically, does not benchmark agents against adversarial attacks, and provides no signal about the non-LLM dimensions of system readiness.
+
+**Where SAF pairs with Langfuse:** Langfuse trace exports feed the `/audit-ai-readiness` AI-5 sub-dimension (eval observability) and contribute latency and cost data to the `/audit-scalability` three pillars (capacity, cost efficiency, operational ceiling). SAF uses these signals as runtime evidence to complement the offline eval coverage supplied by tools like DeepEval.
+
+---
+
+### Braintrust
+
+Braintrust is a commercial LLM observability and evaluation platform that specializes in the production-trace-to-regression-test pipeline. Its differentiating feature is the ability to take a production trace that caused a user complaint or unexpected output and convert it into a scored eval case with one click, building a continuously growing regression dataset from real traffic rather than hand-curated examples. It supports LLM-as-judge, code-based, and human scoring in the same experiment, and its AI Loop feature can auto-generate scorer logic from a description. Braintrust is a strong fit for teams that have moved past initial evals and want an integrated dataset management and prompt experimentation workflow. Its open eval primitives are available under a permissive license, but the full platform is commercial. It does not cover security, architecture, delivery metrics, or any dimension outside the LLM/agent quality loop.
+
+**Where SAF pairs with Braintrust:** Braintrust experiment results and production trace datasets provide evidence for the `/audit-ai-readiness` AI-5 sub-dimension (eval observability) and AI-8 (decision audit trail - whether AI outputs affecting users are logged and reviewable). SAF contextualizes whether the team's eval coverage is proportional to the risk level of the AI-assisted decisions in scope.
+
+---
+
+### AgentDojo
+
+AgentDojo is an academic benchmark and open-source evaluation framework for measuring the prompt injection robustness of AI agents. Developed at ETH Zurich and published at NeurIPS 2024 (arXiv:2406.13352), it defines 97 realistic agentic tasks across domains such as travel booking, banking, and email management, paired with 629 injected adversarial test cases that attempt to hijack agent behavior through malicious content in tool outputs or environment data. It reports attack success rate and utility preservation, giving a concrete, reproducible number for how well a given agent defends against indirect prompt injection. AgentDojo is narrowly focused: it benchmarks agent security, not general LLM quality, cost, observability, or any non-agent system dimension.
+
+**Where SAF pairs with AgentDojo:** AgentDojo benchmark results are evidence for the `/audit-ai-readiness` AI-4 sub-dimension (prompt injection robustness). SAF maps the attack success rate against the agent's deployment context - an agent with access to financial transaction tools warrants a stricter acceptance threshold than one that only reads public data.
+
+---
+
 ## When to reach for each
 
 | Scenario | Best fit |
@@ -138,6 +176,9 @@ IFPUG Function Point Analysis and COSMIC Function Points are ISO-standardized me
 | Portfolio-level due diligence across many codebases | CAST Highlight |
 | Full system readiness before launch, acquisition, or first paying customer | SAF |
 | Regulatory compliance audit with documented evidence chain | SAF, consuming ASVS 5.0 controls and Snyk/CodeQL exports |
+| Test LLM/agent responses with pass/fail metrics before shipping | DeepEval |
+| Trace production LLM calls and convert real-traffic failures into regression tests | Langfuse + Braintrust |
+| Test prompt injection defenses against a realistic adversarial task suite | AgentDojo |
 
 ---
 

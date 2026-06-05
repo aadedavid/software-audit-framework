@@ -25,6 +25,38 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 3-4 reference adapters in `adapters/`: Semgrep, OpenSSF Scorecard, Lighthouse, npm audit / osv-scanner
 - GitHub Action template at `bootstrap/github-action-saf.yml`
 
+## [3.4.0] - 2026-04-25
+
+### Added
+
+Five new templates in `templates/` codifying methodology patterns observed in production repos:
+
+- `traceability-matrix.md`: maps features, endpoints, database objects, and background jobs to spec, code, and test. Includes a Python automation snippet for auto-detecting drift between documented items and actual usage in the source tree
+- `living-documentation.md`: defines Use Case (UC), Acceptance Criteria (CA), and Guardrail (G) schema with bidirectional test-linking pattern. Each UC, CA, and G references the test that proves it; tests reference back to the spec they enforce. Status taxonomy: Implemented + Verified, Implemented + Unverified, Planned, Deprecated
+- `acceptance-gates.py`: runnable Python module showing how to model acceptance criteria as executable data structures (metric, operator, threshold, type). Includes 6 example gates covering absolute thresholds, delta vs baseline, p95 latency, boolean checks, and count thresholds. Ships with a CLI and `--strict` flag for CI usage
+- `INDEX.md`: intent-based navigation table with 18 example rows. Reduces onboarding time by mapping common intents to canonical documents ("I need to do X" → "Go to file Y" → "Why this file")
+- `ADR.md`: Michael Nygard ADR format template plus a complete filled example for "use PostgreSQL as primary datastore"
+
+New standards documentation (`docs/standards/agentic-readiness.md`):
+
+- 2-3 page executive summary of 7 external frameworks that the SAF v4 H3 release will absorb into the planned `/audit-ai-readiness` standalone skill (8 sub-dimensions): ARC Framework (capability risk taxonomy), AGENTSAFE (lifecycle governance Design to Audit), RAMPART (safety-as-code with statistical trial policies), DeepEval (pytest-style LLM evaluation), Stanford HELM (holistic model evaluation), Langfuse and Braintrust (LLM observability), Every Eval Ever (unified eval metadata). NIST AI RMF covered as governance umbrella
+
+### Changed
+
+`docs/comparison.md` expanded from 148 to 189 lines:
+
+- 4 new tools added to the at-a-glance matrix: DeepEval, Langfuse, Braintrust, AgentDojo
+- 4 new tool-by-tool sub-sections, each with a "Where SAF pairs with" line mapping to specific `/audit-ai-readiness` sub-dimensions
+- 3 new scenarios in the "When to reach for each" decision table
+
+### Notes
+
+This release codifies methodology patterns and establishes the agentic readiness lineage that SAF v4 H3 will formalize. No new audit skill in v3.4; this is template and documentation scaffolding only.
+
+### Roadmap update
+
+The original v4 H3 plan placed `/audit-ai-readiness` as a cross-cutting overlay with promotion to standalone deferred to v5 conditional on demand. With this release the plan is firmed up: `/audit-ai-readiness` will ship as a formal standalone skill in v4 H3 (jul-out 2026) with 8 sub-dimensions covering capability risk taxonomy, lifecycle governance, safety-as-code, prompt injection robustness, eval observability, model cards and AI SBOM, cost and resource governance, decision audit trail.
+
 ## [3.3.0] - 2026-04-25
 
 ### Added
@@ -121,7 +153,8 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 4 consolidated deliverables (executive summary, heatmap, findings matrix CSV, action plan)
 - Historical tracking in `metrics.jsonl` for time-based diffing
 
-[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.0.0...v3.1.0
