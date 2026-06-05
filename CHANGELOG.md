@@ -25,6 +25,34 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - 3-4 reference adapters in `adapters/`: Semgrep, OpenSSF Scorecard, Lighthouse, npm audit / osv-scanner
 - GitHub Action template at `bootstrap/github-action-saf.yml`
 
+## [3.5.0] - 2026-04-25
+
+### Added
+
+This release makes SAF installable end-to-end. Previously the repo shipped templates and meta-framework docs but no Claude Code skill manifests; users had to write their own. Now the 10 skills ship as artifacts and a one-shot installer handles setup.
+
+**10 Claude Code skill manifests in `skills/`** (translated to English from internal Portuguese versions; sanitized of project-specific references):
+
+- `sw-quality-assessment` (master orchestrator, runs all 7 audits in parallel and consolidates)
+- `audit-quality` (ISO/IEC 25010 + WCAG 2.2 AA + Core Web Vitals + DORA + SPACE)
+- `audit-complexity` (McCabe + Cognitive + Function Points IFPUG + 3 lenses)
+- `audit-security` (OWASP ASVS 5.0 + STRIDE + LGPD/GDPR + dependency + secrets scan)
+- `audit-performance` (Core Web Vitals + latency budget + query plans across FE, BE, DB)
+- `audit-scalability` (SLO/SLI + error budget + chaos + three pillars + DORA)
+- `audit-mobile` (4 paradigms: responsive, PWA, native, hybrid + OWASP MASVS 2.0)
+- `audit-completeness` (maturity score 0-100% across 18 dimensions)
+- `audit-traceability` (specification recovery from code, FE↔BE contract gap detection, traceability matrix generation)
+- `saf-templates` (resource library, not user-invocable; auto-loaded by the audit skills)
+
+**`INSTALL.md`** in the repo root: 200+ line installation guide covering prerequisites (Claude Code installed), quickstart (4 commands), what gets installed, manual install path, verification, update, uninstall, and troubleshooting.
+
+**`bootstrap/install-skills.sh`**: idempotent installer copying `skills/*` to `~/.claude/skills/`. Supports `--force` flag to overwrite existing. Validates Claude Code presence, prints summary (installed/skipped/errors), and points to `init-saf.sh` as next step.
+
+### Notes
+
+- `audit-traceability` exists as a real skill today and addresses the gap the v4 H2 plan attributed to a new `audit-spec-alignment`. The v4 H2 work will refine the existing `audit-traceability` (extend rubric, add v4 enrichments for auto-sync drift, executable gates, invariants) rather than create a parallel skill. The 12-axis SAF 360 Score mapping in the README still names "Specification Alignment" as the axis; `audit-traceability` is the implementing skill.
+- The skill descriptions reference `docs/auditorias/` paths because that is where `bootstrap/init-saf.sh` places framework docs inside the user's target project. The path is project-relative, not repo-relative.
+
 ## [3.4.0] - 2026-04-25
 
 ### Added
@@ -153,7 +181,8 @@ The original v4 H3 plan placed `/audit-ai-readiness` as a cross-cutting overlay 
 - 4 consolidated deliverables (executive summary, heatmap, findings matrix CSV, action plan)
 - Historical tracking in `metrics.jsonl` for time-based diffing
 
-[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/aadedavid/software-audit-framework/compare/v3.5.0...HEAD
+[3.5.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.3.0...v3.4.0
 [3.3.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/aadedavid/software-audit-framework/compare/v3.1.0...v3.2.0
