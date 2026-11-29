@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="3bd90de0cd57794e1d34ab30febfb3710dd18c424acfd2a59e03151c74a0742e">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 - Audit meta-framework (SAF)</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><strong>Meta framework</strong> <a href="01-onboarding.html">Onboarding</a> <a href="02-evidence-catalog.html">Evidence catalog</a> <a href="comparison.html">Comparison</a></div>
+<h1 id="00-audit-meta-framework-saf">00 - Audit meta-framework (SAF)</h1>
+
+<p>Framework common to all audits in the suite. Read <strong>once</strong> by the auditor before running any specialized audit.</p>
+
+<h2 id="1-principles">1. Principles</h2>
+
+<ol>
+<li><strong>Evidence-based.</strong> Every finding references a numbered evidence entry (E-NNN) with a file:line or executed command. No guesswork.</li>
+<li><strong>Separation of scales.</strong> Size, complexity, quality, and risk are 4 independent axes. Never collapse them into a single score.</li>
+<li><strong>Actionable.</strong> Every finding ends with a concrete fix (not "improve architecture" - "extract hook useFilters from src/components/Dashboard.tsx:100-180").</li>
+<li><strong>Rerunnable.</strong> The same audit run 6 months later produces a structured diff in <code>metrics.jsonl</code>. Finding IDs are stable.</li>
+<li><strong>Mathematical prioritization.</strong> <code>priority_score = impact × probability × (5 - effort)</code>. Eliminates politics.</li>
+</ol>
+
+<h2 id="2-six-specialized-audits-four-consolidated-deliverables">2. Six specialized audits, four consolidated deliverables</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Audit</th>
+  <th>Focus</th>
+  <th>Typical stakeholder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Quality</strong> (<code>quality/</code>)</td>
+  <td>ISO 25010 + UX + engineering (DORA/SPACE)</td>
+  <td>Eng manager, tech lead</td>
+</tr>
+<tr>
+  <td><strong>Complexity</strong> (<code>complexity/</code>)</td>
+  <td>McCabe + Cognitive + Function Points + architectural</td>
+  <td>Architect, staff eng</td>
+</tr>
+<tr>
+  <td><strong>Security</strong> (<code>security/</code>)</td>
+  <td>STRIDE + OWASP ASVS + LGPD (Brazil's data protection law)</td>
+  <td>Security officer, DPO</td>
+</tr>
+<tr>
+  <td><strong>Performance</strong> (<code>performance/</code>)</td>
+  <td>FE (Core Web Vitals) + BE (latency budget, concurrency) + DB (query plans, index strategy)</td>
+  <td>Perf eng, SRE</td>
+</tr>
+<tr>
+  <td><strong>Scalability + Reliability + Observability</strong> (<code>scalability/</code>)</td>
+  <td>SLO/SLI/error budget + chaos + three pillars + DORA</td>
+  <td>SRE, staff eng</td>
+</tr>
+<tr>
+  <td><strong>Mobile</strong> (<code>mobile/</code>)</td>
+  <td>Web responsive + PWA + native + hybrid + OWASP MASVS</td>
+  <td>Mobile eng, PM</td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>When to run each</strong> (not every project needs all 6):</p>
+
+<ul>
+<li>Always: quality + complexity + security (base)</li>
+<li>Web app with real traffic: + performance</li>
+<li>Product past product-market fit: + scalability/reliability/observability</li>
+<li>Mobile project or PWA: + mobile</li>
+</ul>
+
+<table>
+<thead>
+<tr>
+  <th>Consolidated deliverable</th>
+  <th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Executive summary</strong> (<code>consolidated/executive-summary.md</code>)</td>
+  <td>1-2 pages, C-level language</td>
+</tr>
+<tr>
+  <td><strong>Heatmap</strong> (<code>consolidated/heatmap.md</code>)</td>
+  <td>Visual dimension x severity</td>
+</tr>
+<tr>
+  <td><strong>Findings matrix</strong> (<code>consolidated/findings-matrix.csv</code>)</td>
+  <td>Single source of truth, filterable</td>
+</tr>
+<tr>
+  <td><strong>Action plan</strong> (<code>consolidated/action-plan.md</code>)</td>
+  <td>Short/medium/long term with priority_score</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="3-standard-scales-4-independent-axes">3. Standard scales (4 independent axes)</h2>
+
+<h3 id="functional-size">Functional size</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Label</th>
+  <th>Function Points (IFPUG)</th>
+  <th>Alternative proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Small</td>
+  <td>&lt;100 FP</td>
+  <td>&lt;5 main entities, &lt;3 integrations</td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td>100-500 FP</td>
+  <td>5-20 entities, 3-8 integrations</td>
+</tr>
+<tr>
+  <td>Large</td>
+  <td>500-2000 FP</td>
+  <td>20-50 entities, 8-15 integrations</td>
+</tr>
+<tr>
+  <td>Extra large</td>
+  <td>&gt;2000 FP</td>
+  <td>&gt;50 entities, &gt;15 integrations</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="technical-complexity">Technical complexity</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Label</th>
+  <th>Cyclomatic p95</th>
+  <th>Cognitive p95</th>
+  <th>Max LOC per file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Low</td>
+  <td>&lt;10</td>
+  <td>&lt;10</td>
+  <td>&lt;400</td>
+</tr>
+<tr>
+  <td>Medium</td>
+  <td>10-20</td>
+  <td>10-20</td>
+  <td>400-800</td>
+</tr>
+<tr>
+  <td>High</td>
+  <td>20-50</td>
+  <td>20-50</td>
+  <td>800-1500</td>
+</tr>
+<tr>
+  <td>Very high</td>
+  <td>&gt;50</td>
+  <td>&gt;50</td>
+  <td>&gt;1500</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="quality-iso-25010-average-across-8-characteristics">Quality (ISO 25010 average across 8 characteristics)</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Label</th>
+  <th>Average score</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Low</td>
+  <td>0-1.5 / 5</td>
+  <td>Many functional defects, no tests, no CI</td>
+</tr>
+<tr>
+  <td>Insufficient</td>
+  <td>1.5-2.5 / 5</td>
+  <td>Works but brittle; growing technical debt</td>
+</tr>
+<tr>
+  <td>Adequate</td>
+  <td>2.5-3.5 / 5</td>
+  <td>Functional, with documented gaps</td>
+</tr>
+<tr>
+  <td>Good</td>
+  <td>3.5-4.5 / 5</td>
+  <td>Tests, CI, observability established</td>
+</tr>
+<tr>
+  <td>Excellent</td>
+  <td>4.5-5 / 5</td>
+  <td>Best-in-class across all characteristics</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="operational-risk">Operational risk</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Label</th>
+  <th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Low</td>
+  <td>Zero CRITICAL findings, &lt;3 HIGH, no incident in the last 30d</td>
+</tr>
+<tr>
+  <td>Moderate</td>
+  <td>Zero CRITICAL, 3-10 HIGH, minor incident &lt;30d</td>
+</tr>
+<tr>
+  <td>High</td>
+  <td>1-2 open CRITICAL OR &gt;10 HIGH OR severe incident &lt;30d</td>
+</tr>
+<tr>
+  <td>Critical</td>
+  <td>&gt;2 open CRITICAL OR &gt;1 severe incident &lt;30d OR compliance breach</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="4-scoring-rubric-0-5-applicable-to-any-characteristic">4. Scoring rubric 0-5 (applicable to any characteristic)</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Score</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0</td>
+  <td>Absent or broken. Blocks launch.</td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>Present but with serious failures. Constant manual workarounds.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Works on the happy path. Edge-case failures not handled.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Adequate. Known edge cases handled. Minimal documentation.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Good. Tested, monitored, documented.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Excellent. Market benchmark.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="5-evidence-format">5. Evidence format</h2>
+
+<p>Every evidence entry contains:</p>
+
+<pre><code>Evidence ID: E-NNN
+Type: code | config | metric | log | interview | benchmark
+Source: &lt;file:line&gt; | &lt;url&gt; | &lt;command&gt;
+Collected on: YYYY-MM-DD
+Description: &lt;1-2 lines&gt;
+</code></pre>
+
+<p>Logged in <code>02-evidence-catalog.md</code>.</p>
+
+<h2 id="6-finding-format">6. Finding format</h2>
+
+<p>Every row in <code>findings-matrix.csv</code>:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Field</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>id</code></td>
+  <td>F-NNN (stable across runs)</td>
+</tr>
+<tr>
+  <td><code>audit_type</code></td>
+  <td>quality / complexity / security</td>
+</tr>
+<tr>
+  <td><code>dimension</code></td>
+  <td>category within the audit (e.g., ISO 25010.Maintainability)</td>
+</tr>
+<tr>
+  <td><code>title</code></td>
+  <td>1 short sentence</td>
+</tr>
+<tr>
+  <td><code>evidence_ids</code></td>
+  <td>E-001;E-002 (multiple allowed)</td>
+</tr>
+<tr>
+  <td><code>severity</code></td>
+  <td>critical / high / medium / low</td>
+</tr>
+<tr>
+  <td><code>impact</code></td>
+  <td>1-5 (how much it hurts if left unfixed)</td>
+</tr>
+<tr>
+  <td><code>effort</code></td>
+  <td>1-5 (cost to fix; 1=easy, 5=large)</td>
+</tr>
+<tr>
+  <td><code>probability</code></td>
+  <td>1-5 (likelihood of being exploited or causing a bug)</td>
+</tr>
+<tr>
+  <td><code>priority_score</code></td>
+  <td><code>impact × probability × (5 - effort)</code> - calculated</td>
+</tr>
+<tr>
+  <td><code>fix_summary</code></td>
+  <td>1 sentence on how to resolve it</td>
+</tr>
+<tr>
+  <td><code>owner</code></td>
+  <td>empty until triage</td>
+</tr>
+<tr>
+  <td><code>status</code></td>
+  <td>open / in_progress / closed / wont_fix</td>
+</tr>
+<tr>
+  <td><code>created_at</code></td>
+  <td>YYYY-MM-DD</td>
+</tr>
+<tr>
+  <td><code>closed_at</code></td>
+  <td>YYYY-MM-DD (if closed)</td>
+</tr>
+<tr>
+  <td><code>target_date</code></td>
+  <td>YYYY-MM-DD (SLA)</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="7-impact-x-effort-x-probability-matrix">7. Impact x effort x probability matrix</h2>
+
+<p>Priority score ranges from 1 (very low) to 125 (critical and urgent).</p>
+
+<table>
+<thead>
+<tr>
+  <th>Range</th>
+  <th>Classification</th>
+  <th>Typical SLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>80-125</td>
+  <td>P0 urgent</td>
+  <td>&lt; 1 week</td>
+</tr>
+<tr>
+  <td>40-79</td>
+  <td>P1</td>
+  <td>1-4 weeks</td>
+</tr>
+<tr>
+  <td>15-39</td>
+  <td>P2</td>
+  <td>1-3 months</td>
+</tr>
+<tr>
+  <td>1-14</td>
+  <td>P3</td>
+  <td>backlog</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="8-when-to-re-run">8. When to re-run</h2>
+
+<ul>
+<li><strong>Full (3 axes):</strong> every 6 months OR before a significant launch OR CTO onboarding/due diligence.</li>
+<li><strong>Security only:</strong> every 3 months OR after a relevant architectural change OR post-incident.</li>
+<li><strong>Complexity only:</strong> every 3 months if velocity is high; every 6 months when stable.</li>
+<li><strong>Quality only:</strong> every 6 months or before growth phases.</li>
+</ul>
+
+<h2 id="9-glossary">9. Glossary</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Term</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ASVS</td>
+  <td>Application Security Verification Standard (OWASP)</td>
+</tr>
+<tr>
+  <td>CVSS</td>
+  <td>Common Vulnerability Scoring System</td>
+</tr>
+<tr>
+  <td>DORA</td>
+  <td>DevOps Research &amp; Assessment - 4 DevOps performance metrics</td>
+</tr>
+<tr>
+  <td>FP</td>
+  <td>Function Points (IFPUG)</td>
+</tr>
+<tr>
+  <td>ILF / EIF</td>
+  <td>Internal / External Interface File</td>
+</tr>
+<tr>
+  <td>EI / EO / EQ</td>
+  <td>External Input / Output / inQuiry</td>
+</tr>
+<tr>
+  <td>LCP / INP / CLS</td>
+  <td>Largest Contentful Paint / Interaction to Next Paint / Cumulative Layout Shift</td>
+</tr>
+<tr>
+  <td>LGPD</td>
+  <td>Lei Geral de Proteção de Dados (Brazil's General Data Protection Law)</td>
+</tr>
+<tr>
+  <td>MTTR</td>
+  <td>Mean Time To Recovery</td>
+</tr>
+<tr>
+  <td>SLO / SLI</td>
+  <td>Service Level Objective / Indicator</td>
+</tr>
+<tr>
+  <td>SPACE</td>
+  <td>Satisfaction, Performance, Activity, Communication, Efficiency (Atlassian/GitHub)</td>
+</tr>
+<tr>
+  <td>STRIDE</td>
+  <td>Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation of privilege</td>
+</tr>
+<tr>
+  <td>WCAG</td>
+  <td>Web Content Accessibility Guidelines</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="10-what-this-audit-is-not">10. What this audit is not</h2>
+
+<ul>
+<li>Does not replace human testing with real users.</li>
+<li>Does not replace a professional penetration test (for serious compliance).</li>
+<li>Does not replace a continuous QA process (it is a snapshot, not a film).</li>
+<li>Does not make business decisions - it delivers evidence so decisions can be made.</li>
+</ul>
+
+<footer><span>Docs &middot; generated from 00-meta-framework.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="d6e9e47a540a03d1a31d7747f415bd10691769c0e45b9b919ba465ace7520dfe">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I built an open-source 360° software audit framework. Here is why scanners are not enough.</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><strong>Devto article</strong> <a href="linkedin-post.html">Linkedin post</a> <a href="show-hn.html">Show hn</a> <a href="twitter-thread.html">Twitter thread</a></div>
+<h1 id="i-built-an-open-source-360-software-audit-framework-here-is-why-scanners-are-not-enough">I built an open-source 360° software audit framework. Here is why scanners are not enough.</h1>
+
+<hr />
+
+<h2 id="the-board-meeting-no-one-is-ready-for">The board meeting no one is ready for</h2>
+
+<p>The CTO walks into the room carrying a three-month-old Notion document stitched together from four different dashboards and a gut feeling. The board asks the question every engineering leader dreads: "Is this system production-ready?" The room goes quiet for three seconds longer than it should.</p>
+
+<p>I have been that CTO. And I have watched that pause happen a dozen times in other organizations - at fundraising due diligence, before a public launch, before signing an SLA with a first enterprise customer. The pause is not caused by incompetence. It is caused by a structural problem: the answer genuinely does not exist in a single, defensible place. So the answer becomes a multi-week exercise. Three engineers audit the codebase informally. A product manager assembles a launch checklist. Someone digs through Datadog and pastes screenshots into a slide deck. The result is a 40-slide presentation that the board nods at, that no one really trusts, and that will be impossible to compare to any future state of the system.</p>
+
+<p>The slide deck is not a readiness assessment. It is a performance of a readiness assessment. These are different things.</p>
+
+<p>The problem is not that engineering teams are lazy. It is that there is no shared, rerunnable language for "production readiness." There is no instrument that maps every signal to a single explainable number with evidence behind each point and a prioritized list of what to fix first. After hitting this gap on three consecutive projects, I started building one.</p>
+
+<hr />
+
+<h2 id="the-fragmentation-problem">The fragmentation problem</h2>
+
+<p>SonarQube is excellent at what it does. So is Snyk. So is Lighthouse, DORA, and OpenSSF Scorecard. The problem is not that these tools are wrong. The problem is that each of them answers a different question, and none of them answers the one the board is asking.</p>
+
+<p>SonarQube reports code smells and CISQ/ISO 5055 maintainability issues at file-and-line precision. Snyk reports CVEs in your dependency tree. Lighthouse reports your Largest Contentful Paint and your accessibility score. Your DORA dashboard tells you your deployment frequency and change failure rate, and since 2025 it also tracks rework rate. OpenSSF Scorecard tells you whether your OSS project has branch protection and signed releases. Each of these is a slice of signal. None of them produces the composite answer.</p>
+
+<p>Engineering teams respond to this fragmentation by building their own integration layer: a Notion dashboard that pulls from all five tools, a monthly spreadsheet ritual, a "tech health score" that lives in one person's head. The output of this informal integration is a number that cannot be audited, cannot be compared across systems, and resets to zero when that person leaves. It is measurement fatigue dressed as measurement. What I wanted was a framework with an explicit rubric, declared weights, numbered evidence, and a formula you could run again in six months and get a literal diff.</p>
+
+<hr />
+
+<h2 id="what-i-built-and-why">What I built and why</h2>
+
+<p>The Software Audit Framework, SAF, is a vendor-neutral, evidence-based audit framework designed to run on AI agents and produce one explainable 0-100 score across 12 weighted axes. The tagline is short and intentional: "Scanners find issues. SAF explains readiness."</p>
+
+<p>SAF is not a replacement for SonarQube, Snyk, or Lighthouse. It is the layer above them. It consumes the evidence those tools produce, adds the dimensions they do not cover (operational readiness, spec alignment, delivery culture, legal posture), applies declared weights per axis, and produces three co-equal outputs: an overall score, a per-axis breakdown showing exactly where the system bleeds, and a prioritized Risk Register ordered by <code>priority_score = impact × probability × (5 - effort)</code>. The framework is MIT-licensed, runnable cold by an AI agent in roughly four hours, and has no vendor lock-in by design. The weights are declared and adjustable. The evidence catalog is numbered. Every finding traces to a specific entry. There is no black box.</p>
+
+<hr />
+
+<h2 id="the-12-axis-model">The 12-axis model</h2>
+
+<p>The core of SAF is a set of 12 axes that together cover the full surface area of production readiness. The axes map to standards where standards exist: ISO/IEC 25010 for quality characteristics, OWASP ASVS 5.0 for security, DORA (five metrics including the 2025-added rework rate) for delivery, Google SRE for reliability, OpenSSF Scorecard for OSS health, IFPUG/COSMIC (ISO/IEC 19761) for functional size, and CISQ/ISO 5055 for automated source code quality.</p>
+
+<p>The weights are not arbitrary. They reflect the relative business consequence of failure in each dimension, calibrated to a default profile. They shift per archetype (more on that shortly), but the default weights are:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Axis</th>
+  <th>Weight</th>
+  <th>Primary skill (v4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Functional completeness</td>
+  <td>12%</td>
+  <td><code>/audit-spec-alignment</code></td>
+</tr>
+<tr>
+  <td>Specification alignment</td>
+  <td>10%</td>
+  <td><code>/audit-spec-alignment</code></td>
+</tr>
+<tr>
+  <td>Code quality and maintainability</td>
+  <td>10%</td>
+  <td><code>/audit-quality</code></td>
+</tr>
+<tr>
+  <td>Complexity and size</td>
+  <td>8%</td>
+  <td><code>/audit-complexity</code></td>
+</tr>
+<tr>
+  <td>Security and privacy</td>
+  <td>12%</td>
+  <td><code>/audit-security</code></td>
+</tr>
+<tr>
+  <td>Performance</td>
+  <td>8%</td>
+  <td><code>/audit-performance</code></td>
+</tr>
+<tr>
+  <td>Scalability and architecture</td>
+  <td>8%</td>
+  <td><code>/audit-scalability</code></td>
+</tr>
+<tr>
+  <td>Reliability and operations</td>
+  <td>10%</td>
+  <td><code>/audit-scalability</code> + <code>/audit-operational-readiness</code></td>
+</tr>
+<tr>
+  <td>Testing and quality gates</td>
+  <td>7%</td>
+  <td><code>/audit-quality</code> (testability facet)</td>
+</tr>
+<tr>
+  <td>DevEx, Git and release</td>
+  <td>5%</td>
+  <td><code>/audit-delivery-devex</code></td>
+</tr>
+<tr>
+  <td>Product and commercial readiness</td>
+  <td>5%</td>
+  <td><code>/audit-completeness</code> (refactored)</td>
+</tr>
+<tr>
+  <td>Legal, compliance and OSS</td>
+  <td>5%</td>
+  <td><code>/audit-oss-readiness</code></td>
+</tr>
+</tbody>
+</table>
+
+<p><strong>Total: 100%.</strong></p>
+
+<p>The formula is designed to be transparent and auditable:</p>
+
+<blockquote>
+  <p><strong><code>SAF_360_SCORE = Σ (axis_score_0_to_5 / 5 × axis_weight) × 100</code></strong></p>
+  
+  <p>Each axis is scored 0-5 by the auditing agent against a rubric with numbered evidence references. The formula normalizes each axis to a 0-1 range, weights it, and sums to a 0-100 score.</p>
+</blockquote>
+
+<p>The result maps to five tiers, each with a specific operational meaning:</p>
+
+<table>
+<thead>
+<tr>
+  <th>Score</th>
+  <th>Tier</th>
+  <th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0-30</td>
+  <td>Prototype</td>
+  <td>Proof of concept; not safe for paying customers</td>
+</tr>
+<tr>
+  <td>31-50</td>
+  <td>Beta</td>
+  <td>Happy paths work; security and reliability are immature</td>
+</tr>
+<tr>
+  <td>51-70</td>
+  <td>Initial production</td>
+  <td>Fit for paying customers with active supervision</td>
+</tr>
+<tr>
+  <td>71-85</td>
+  <td>Mature production</td>
+  <td>SLO defined, postmortem culture, SLA is defensible</td>
+</tr>
+<tr>
+  <td>86-100</td>
+  <td>Elite</td>
+  <td>DORA Elite performance, chaos engineering, mutation testing</td>
+</tr>
+</tbody>
+</table>
+
+<p>The tier is a diagnosis, not a medal. A system can be correctly classified as Beta and be perfectly healthy for its stage. The tier tells you what the next investment decision should be about, not whether you should feel ashamed of your codebase.</p>
+
+<hr />
+
+<h2 id="three-co-equal-outputs-and-the-certification-trap">Three co-equal outputs and the certification trap</h2>
+
+<p>A single number is dangerous if you treat it as a certificate. A system scoring 72 in a healthcare context can carry more risk than a system scoring 55 in a content app, because the axes with failing scores are different, and the consequence of each failure is different. SAF produces three co-equal outputs specifically to prevent this trap.</p>
+
+<p>The first output is the overall score: a single 0-100 index for executive communication and trend tracking. The second is the per-axis breakdown, which shows exactly where the system is strong and where it bleeds. A perfect security score should not mask a failing reliability axis. The third is the prioritized Risk Register, where every finding computes a priority score ordered by ROI, so the first item on the list is always the highest-consequence fix relative to its implementation cost, not the most recent finding or the one the most vocal engineer cares about. The Risk Register includes business risk language, not just technical descriptions, because the audience for the output includes people who cannot and should not have to read code.</p>
+
+<blockquote>
+  <p><strong>SAF Score is a decision-support index, not a certification.</strong> A score of 72 in a healthcare system can carry more risk than a score of 55 in a content app. Always read the score together with per-axis breakdown and the Risk Register.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="case-study-atlas-nexus-at-386100">Case study: atlas-nexus at 38.6/100</h2>
+
+<p>The most useful thing I can show is a real audit. Atlas Nexus is an AI-native personal knowledge platform: it ingests content from six source types, processes each item through a four-stage LLM pipeline (scout, fetch, enrich, rank), stores embeddings for semantic retrieval, and surfaces daily digests and a personal LLM workspace that injects curated knowledge before every model response. It is genuinely ambitious software. The full case study is in <code>examples/atlas-nexus-2026-04/</code>.</p>
+
+<p>The system scored 38.6/100, placing it firmly in Beta tier. Functional completeness scored 4/5 - the core loop is real and working, end-to-end. Centralized LLM routing, structured logging throughout, and typed schemas on both sides of the API boundary are genuine engineering strengths.</p>
+
+<p>Where it bleeds is exactly where you would expect for a system built by one person for personal use. Security scored 2/5: there is no authentication on any API endpoint. Any process that can reach the backend port can read all personal knowledge content, invoke LLM calls, and trigger external data collection. OWASP ASVS 5.0 Level 1 minimum requires authentication on all endpoints - this is a critical finding. Reliability scored 2/5: no distributed traces, no alerting, no CI/CD pipeline. Background tasks can fail silently. The DORA tier is Low, not from negligence, but from building personal tooling rather than production infrastructure.</p>
+
+<p>The score made the launch decision concrete. Ship for personal use - the functional completeness justifies it. Do not open to external users without addressing authentication, rate limiting on LLM-triggering endpoints, observability, and AI pipeline test coverage. Without the SAF run, that decision would have been a conversation. With it, it is a documented position with evidence references and a prioritized backlog.</p>
+
+<p>The audit also surfaced something a scanner will never tell you: D16 (spec vs. implementation) scored 4/5 because every implemented feature maps to a PRD with explicit verification criteria. Strong documentation and architectural clarity are real strengths that affect maintainability, and they belong in a readiness assessment.</p>
+
+<hr />
+
+<h2 id="the-dual-audience-problem">The dual audience problem</h2>
+
+<p>The hardest design decision in SAF was not the formula. It was the dual audience. How do you serve a CTO managing a 50-person engineering team and a solo indie founder who shipped their first paying product last week, with the same framework, without producing something irrelevant to either?</p>
+
+<p>The answer is <em>archetype profiles</em>. SAF supports six profiles that adjust axis weights to reflect what matters for your stage and market. The same rubric, the same evidence catalog format, and the same 0-5 axis scales apply across all profiles - only the weights shift. For B2B SaaS at Series A, security, reliability, and legal compliance are elevated because one breach can be existential. For an indie pre-revenue product, functional completeness and security are elevated, but legal and DevEx drop because the risk profile is different. For an OSS library, code quality and OSS readiness dominate. For an AI product, security and spec-alignment rise and the AI-readiness overlay applies hard.</p>
+
+<p>SAF also supports a risk-appetite overlay. A product handling sensitive PII carries different consequence weight than a productivity tool. A B2B system with contractual SLAs faces different stakes on the reliability axis than a hobbyist tool. The overlay does not change the rubric - it changes how you read the tier. A Beta classification might be perfectly appropriate for a hobby project. It is not appropriate when an enterprise SLA is attached.</p>
+
+<hr />
+
+<h2 id="why-now-the-ai-coding-era">Why now: the AI coding era</h2>
+
+<p>According to the Stack Overflow Developer Survey 2025, more than 84% of developers use or plan to use AI coding tools. The bottleneck is shifting. Writing code is no longer the constraint. Knowing whether code is ready is. The reviewer and orchestrator function - the person or process that evaluates AI-generated output and decides what ships - is becoming one of the most valuable roles in engineering. SAF is the assessment layer for that function.</p>
+
+<p>The AI coding era also creates a new failure mode. When a developer writes every line manually over six months, they develop implicit knowledge of what is missing. When a team ships a feature in an afternoon with an AI agent, that implicit knowledge does not form. The code may be syntactically correct and functionally complete - and still be missing authentication, observability, and operational documentation. SAF forces an explicit audit of the dimensions AI coding tools routinely skip, because they optimize for "does this work?" not "is this ready?" The AI-native design of SAF, runnable cold against any repo in about four hours, is the answer to a specific question: who runs the reviewer function when everyone is building faster than ever?</p>
+
+<hr />
+
+<h2 id="what-exists-now-and-what-is-coming">What exists now and what is coming</h2>
+
+<p>I want to be specific about what is real today and what is on the roadmap, because conflating the two is a form of dishonesty I have seen damage trust in open-source projects.</p>
+
+<p><strong>v3.2 today:</strong> Seven audit skills are implemented and documented - quality (ISO/IEC 25010), complexity (McCabe + Cognitive + IFPUG Function Points), security (OWASP ASVS 5.0 + STRIDE + LGPD/GDPR), performance (Core Web Vitals + latency budget + query plans), scalability and reliability (SLO/SLI + error budget + DORA), mobile (four paradigms + OWASP MASVS), and completeness (the current meta-aggregator). Two case studies are documented. The framework is runnable in Claude Code today via the skill set in <code>~/.claude/skills/</code>. The evidence catalog format, meta-framework documentation, evidence template, and bootstrap script are all present and working. MIT license. Eleven output templates including heatmap, findings matrix, executive summary, and action plan. This is the version I am shipping now.</p>
+
+<p><strong>v4 (H2, targeting May-July 2026):</strong> The formal 12-axis SAF 360 Score lands here, documented in <code>docs/03-saf-360-score.md</code>. Three new skills ship: <code>/audit-spec-alignment</code> (spec-vs-implementation gap - the highest-priority dimension no competitor covers), <code>/audit-operational-readiness</code> (<em>runbooks</em>, on-call, SLO validation, incident history), and <code>/audit-delivery-devex</code> (DORA five metrics including the 2025 rework rate, plus SPACE framework). The CLI ships: <code>npx saf audit --profile &lt;archetype&gt;</code> outputs <code>saf-report.md</code>, <code>saf-score.json</code>, and <code>saf-findings.csv</code>. Archetype weight tables for all five profiles publish in <code>docs/04-archetype-weights.md</code>. A second public case study: a mid-sized OSS library. The master orchestrator renames to <code>/saf</code>.</p>
+
+<p><strong>v4.1-4.2 (H3, July-October 2026):</strong> Two remaining skills - <code>/audit-oss-readiness</code> (OpenSSF Scorecard, SBOM in CycloneDX/SPDX, license compliance via FOSSA/ScanCode, REUSE compliance) and <code>/audit-ai-readiness</code> (prompt injection detection, model cards, AI SBOM). SAF Lite ships: six plain-language questions, one 0-100 score, same evidence structure as Full, promotable to Full without re-collecting evidence. Four reference adapters (Semgrep, OpenSSF Scorecard, Lighthouse, npm audit/osv-scanner) demonstrate the evidence schema contract and give contributors a working template. A GitHub Action template for continuous auditing on PRs.</p>
+
+<p>What is not built yet: the CLI, the per-archetype weight tables, the three v4 skills, the confidence model, and SAF Lite. I am being explicit about this because you deserve to know what you are getting when you clone the repo today.</p>
+
+<hr />
+
+<h2 id="try-it-contribute-follow-along">Try it, contribute, follow along</h2>
+
+<p>The quickest way to start is:</p>
+
+<div class="codehilite">
+<pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/aadedavid/software-audit-framework.git
+<span class="nb">cd</span><span class="w"> </span>software-audit-framework
+bash<span class="w"> </span>bootstrap/init-saf.sh
+</code></pre>
+</div>
+
+<p>This creates a <code>docs/audits/</code> scaffold in your repo with all templates, the meta-framework, and the evidence catalog format. If you use Claude Code, copy the <code>skills/</code> directory to <code>~/.claude/skills/</code> and run <code>/sw-quality-assessment</code> to start the full audit.</p>
+
+<p>If you run an audit and find a rubric that does not map to your stack, or a weight that does not match your actual risk profile, that is the feedback that makes the framework better. <code>CONTRIBUTING.md</code> is in the repo. Good-first-issues are planned for v4. The repo is at <a href="https://github.com/aadedavid/software-audit-framework">github.com/aadedavid/software-audit-framework</a>. Watch for releases to follow v4.</p>
+
+<hr />
+
+<p><em>If you found this useful, the most valuable thing you can do is run an audit on your own system and share what did and did not match your intuitions. The framework only improves through real evidence from real systems.</em></p>
+
+<hr />
+
+<p><strong>Differentiation at a glance:</strong></p>
+
+<pre><code>                  | Code | Delivery | Product | Legal | AI-ready | Score  | AI-runnable
+------------------+------+----------+---------+-------+----------+--------+------------
+SonarQube/Cloud   |  X   |          |         |       |          | Partial|
+Snyk / Semgrep    |  X   |          |         |       |          |        |
+CAST Highlight    |  X   |          |         |       |          | Partial|
+Lighthouse / PSI  |      |          |         |       |          |        |
+DORA              |      |    X     |         |       |          |        |
+OpenSSF Scorecard |      |          |         |  X    |          |        |
+SAF               |  X   |    X     |    X    |  X    |    X     |  0-100 |     X
+------------------+------+----------+---------+-------+----------+--------+------------
+License           | LGPL | N/A      | -       | -     | -        |        |    MIT
+</code></pre>
+
+<p>SAF is the only open-source framework that crosses code, delivery, product, legal, and AI-readiness in a single score with an explicit rubric, runnable cold by an AI agent.</p>
+
+<footer><span>Docs &middot; generated from devto-article.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

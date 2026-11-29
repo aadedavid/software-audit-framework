@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="0627042ff9dbf409450948c30dd04334e5530d343ad46f5cea49e5af5f3fc076">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic readiness standards</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+
+<h1 id="agentic-readiness-standards">Agentic readiness standards</h1>
+
+<h2 id="purpose">Purpose</h2>
+
+<p>SAF v4 H3 will ship <code>/audit-ai-readiness</code> as a standalone skill with 8 sub-dimensions, extending the existing 6-audit framework to cover agentic and LLM-based systems. This document maps the external frameworks that inform each sub-dimension, so contributors and users understand the lineage and can trace every SAF checkpoint back to a primary source. It is not a replacement for those frameworks - it is a navigation aid. Each section below summarizes one framework, highlights its unique contribution, and names which SAF sub-dimension it most directly informs.</p>
+
+<hr />
+
+<h2 id="external-framework-summaries">External framework summaries</h2>
+
+<h3 id="arc-framework-agentic-risk-and-capability">ARC Framework (Agentic Risk and Capability)</h3>
+
+<p>The ARC Framework (https://govtech-responsibleai.github.io/agentic-risk-capability-framework/) is a capability-centric risk taxonomy developed by GovTech Singapore. It organizes 46 identified risks across three capability categories - cognitive, interaction, and operational - and maps them to 88 technical controls via an interactive risk register. An AI assistant called ARCvisor helps practitioners navigate the register. Its unique contribution to the field is structuring risk by the kind of capability an agent possesses rather than by the task it performs: a tool-use risk is classified differently from a memory-persistence risk, even if both manifest in the same workflow. SAF AI-1 (capability risk taxonomy) draws directly from this structure.</p>
+
+<h3 id="agentsafe">AGENTSAFE</h3>
+
+<p>AGENTSAFE (https://arxiv.org/pdf/2512.03180, December 2025) is an academic governance pipeline covering the full lifecycle of agentic systems: Design, Runtime, and Audit phases. It introduces cryptographic provenance for agent actions, semantic telemetry for reasoning traces, dynamic authorization tied to context, anomaly detection during execution, and scenario banks for pre-deployment testing. A defining requirement is replay-from-logs: any agent run must be reproducible from its emitted telemetry. There is no canonical reference implementation yet, but the conceptual architecture is detailed enough to inform tooling. SAF AI-2 (lifecycle governance) and AI-8 (decision audit trail) are both grounded in AGENTSAFE's design, and SAF adds implementation guidance to translate the paper's concepts into actionable checkpoints.</p>
+
+<h3 id="rampart">RAMPART</h3>
+
+<p>RAMPART (https://github.com/microsoft/RAMPART) is a pytest-style safety testing framework for AI and agentic systems, released by Microsoft in May 2026 under an open-source license. It supports adversarial test scenarios including prompt injection and tool manipulation, and introduces statistical trial policies: rather than requiring a single safe outcome, RAMPART allows teams to specify that a behavior must be safe in at least N percent of runs across a defined trial budget. This handles the probabilistic nature of LLM outputs honestly rather than pretending a single passing run proves safety. The framework is CI/CD-native, meaning safety becomes a first-class test gate rather than a post-deployment survey. SAF AI-3 (safety-as-code with statistical trials) is directly derived from this model.</p>
+
+<h3 id="deepeval">DeepEval</h3>
+
+<p>DeepEval (https://github.com/confident-ai/deepeval) is an open-source evaluation framework released under Apache 2.0 by Confident AI. It provides over 50 metrics for LLM and agent outputs, including faithfulness, hallucination rate, contextual relevance, bias, and toxicity. It includes RAG-specific evaluation pipelines, agent execution tracing, and integrations with more than 20 platforms. Like RAMPART, it surfaces as pytest-compatible test cases, so evaluation results appear in the same CI reports as unit tests. The key contribution is pass/fail signals integrated into the developer workflow rather than isolated evaluation surveys produced outside the shipping cycle. SAF AI-5 (eval observability) references DeepEval's metric taxonomy, though the SAF recommendation remains vendor-neutral.</p>
+
+<h3 id="stanford-helm-holistic-evaluation-of-language-models">Stanford HELM (Holistic Evaluation of Language Models)</h3>
+
+<p>Stanford HELM (https://github.com/stanford-crfm/helm) is a model-level benchmark covering 7 evaluation dimensions: accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency. It runs across 16 core scenarios and produces a transparent web leaderboard that makes trade-offs explicit rather than collapsing everything to a single score. Multimodal extensions exist as VHELM (vision) and HEIM (images). HELM's unique contribution is the holistic framing: accuracy alone is insufficient, and the framework forces practitioners to confront which dimensions they are sacrificing for which others. SAF uses HELM's dimensional structure as reference vocabulary for AI-4 (prompt injection and adversarial robustness) and AI-6 (model cards and provenance), particularly where calibration and robustness overlap.</p>
+
+<h3 id="langfuse-and-braintrust-llm-observability">Langfuse and Braintrust (LLM observability)</h3>
+
+<p>Langfuse (https://langfuse.com/) and Braintrust (https://www.braintrust.dev/) are the two leading open platforms for production observability of LLM and agent systems. Both provide full trace capture of LLM calls, prompt versioning, and cost tracking at the per-request level. Braintrust adds a one-click workflow to convert a production trace into an evaluation dataset, creating a direct path from observed failure to regression test. Langfuse is fully open-source and self-hostable; Braintrust is a commercial platform with open evaluation primitives. Their shared contribution is semantic observability, capturing what the model reasoned and decided rather than only the infrastructure metrics a conventional APM tool would surface. SAF AI-5 (eval observability, trace to dataset) recommends this pattern without prescribing either vendor.</p>
+
+<h3 id="every-eval-ever">Every Eval Ever</h3>
+
+<p>Every Eval Ever (https://evalevalai.com/projects/every-eval-ever/) is a project by the EvalEval Coalition that provides a unified evaluation metadata schema and interchange format. It includes converters from HELM, Inspect, and lm-eval-harness, allowing cross-framework comparison on a common baseline. Its unique contribution is solving the apples-to-apples problem: published evaluation results from different frameworks use incompatible schemas, making comparison misleading. SAF references the Every Eval Ever interchange format as the recommended output structure when an audit produces model-level evaluation artifacts, keeping findings portable across toolchains.</p>
+
+<h3 id="nist-ai-risk-management-framework-governance-umbrella">NIST AI Risk Management Framework (governance umbrella)</h3>
+
+<p>NIST AI RMF (https://www.nist.gov/itl/ai-risk-management-framework) provides the governance policy layer that SAF aligns with at the organizational level. Its four functions - Govern, Map, Measure, Manage - frame how institutions should structure AI risk programs. SAF does not duplicate NIST AI RMF controls; instead, SAF AI-6 (model cards, AI SBOM, provenance) maps its evidence requirements to the RMF's Measure and Manage functions, and SAF AI-2 lifecycle governance acknowledges the RMF's Govern function as the upstream organizational context in which a SAF audit operates.</p>
+
+<hr />
+
+<h2 id="mapping-to-audit-ai-readiness-sub-dimensions">Mapping to <code>/audit-ai-readiness</code> sub-dimensions</h2>
+
+<table>
+<thead>
+<tr>
+  <th><code>/audit-ai-readiness</code> dimension</th>
+  <th>Primary framework reference</th>
+  <th>What SAF adds beyond the reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AI-1 Capability risk taxonomy</td>
+  <td>ARC Framework</td>
+  <td>Cross-references with SAF security axis to avoid duplication with existing STRIDE controls</td>
+</tr>
+<tr>
+  <td>AI-2 Lifecycle governance Design to Audit</td>
+  <td>AGENTSAFE</td>
+  <td>Concrete implementation guidance and evidence requirements, not just paper-level concepts</td>
+</tr>
+<tr>
+  <td>AI-3 Safety-as-code with statistical trials</td>
+  <td>RAMPART</td>
+  <td>Integrated as one sub-dimension within a broader system audit rather than a standalone test harness</td>
+</tr>
+<tr>
+  <td>AI-4 Prompt injection and adversarial robustness</td>
+  <td>OWASP LLM Top 10 + AgentDojo</td>
+  <td>Treated as part of agent posture and cross-referenced with SAF security axis, not a standalone checklist</td>
+</tr>
+<tr>
+  <td>AI-5 Eval observability, trace to dataset</td>
+  <td>Langfuse, Braintrust, DeepEval</td>
+  <td>Vendor-neutral pattern recommendation with minimum evidence requirements, avoiding lock-in</td>
+</tr>
+<tr>
+  <td>AI-6 Model cards, AI SBOM, provenance</td>
+  <td>NIST AI RMF + HELM calibration</td>
+  <td>Integrated with OSS readiness axis where software supply chain controls overlap</td>
+</tr>
+<tr>
+  <td>AI-7 Cost and resource governance</td>
+  <td>(SAF original, no external framework covers this)</td>
+  <td>LLM unit economics, token budget governance, and cost-per-decision tracking are original SAF axes</td>
+</tr>
+<tr>
+  <td>AI-8 Decision audit trail</td>
+  <td>AGENTSAFE provenance pattern</td>
+  <td>Practical replay-from-logs requirement with E-NNN evidence catalog entries for traceability</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="what-saf-adds-that-no-individual-framework-covers">What SAF adds that no individual framework covers</h2>
+
+<ul>
+<li><strong>Unified 12-axis rubric.</strong> Individual frameworks cover one domain each. SAF crosses AI readiness with security, performance, scalability, quality, complexity, and mobile dimensions in a single structured audit, surfacing interactions that per-domain tools miss (for example, a telemetry gap that is simultaneously an observability finding and a security finding).</li>
+<li><strong>AI-runnable end-to-end.</strong> The <code>/audit-ai-readiness</code> skill is designed to be executed by a Claude agent or any capable LLM, with structured evidence collection and machine-readable output. None of the referenced frameworks are designed for agent execution.</li>
+<li><strong>Evidence-based with stable identifiers.</strong> Every SAF finding references a numbered evidence entry (E-NNN) with a file path and line number or an executed command. This makes findings reproducible and diffable across audit runs.</li>
+<li><strong>Archetype-aware weighting.</strong> SAF adjusts sub-dimension weights based on the system archetype (chatbot, autonomous agent, retrieval-augmented system, pipeline orchestrator). A weight appropriate for a customer-facing chatbot may be wrong for a background batch agent.</li>
+<li><strong>MIT open-source, no lock-in.</strong> SAF carries no vendor, government, or institutional dependency. The ARC Framework is GovTech Singapore IP, RAMPART is Microsoft, and NIST AI RMF is a US government document. SAF synthesizes from all of them without inheriting any of their governance constraints.</li>
+</ul>
+
+<hr />
+
+<h2 id="reading-order-for-contributors">Reading order for contributors</h2>
+
+<p>Contributors implementing a new checkpoint or extending an existing sub-dimension should read the source frameworks in this order:</p>
+
+<ol>
+<li><strong>ARC Framework</strong> - start here to establish the capability risk vocabulary. The 46-risk taxonomy and 88-control register provide the classification language used throughout AI-1 through AI-4.</li>
+<li><strong>RAMPART</strong> - second, to understand what safety-as-code looks like in practice. The statistical trial policy model is the clearest existing answer to "how do you test an LLM deterministically?"</li>
+<li><strong>AGENTSAFE</strong> - third, for the full lifecycle picture and the replay-from-logs requirement that anchors AI-2 and AI-8.</li>
+<li><strong>DeepEval</strong> - fourth, to see how evaluation metrics surface in a CI workflow. Use it alongside the Every Eval Ever schema to understand the output format SAF targets.</li>
+<li><strong>HELM + NIST AI RMF</strong> - last, as the standards-level anchors for model card requirements (AI-6) and the organizational governance context (AI-2 upstream).</li>
+</ol>
+
+<p>For questions about implementation of a specific sub-dimension, consult the SAF evidence catalog (<code>docs/02-evidence-catalog.md</code>) first - the E-NNN entries for AI dimensions will reference the applicable framework sections directly.</p>
+
+<footer><span>Docs &middot; generated from agentic-readiness.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

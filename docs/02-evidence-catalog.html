@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="a3db77692a00460fd5b1a74cf7453ce25585741a19ab706e1675c8d828bf712a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 - Evidence catalog</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><a href="00-meta-framework.html">Meta framework</a> <a href="01-onboarding.html">Onboarding</a> <strong>Evidence catalog</strong> <a href="comparison.html">Comparison</a></div>
+<h1 id="02-evidence-catalog">02 - Evidence catalog</h1>
+
+<p>Log of evidence collected during audits. Each entry is numbered <code>E-NNN</code>. Findings in <code>findings-matrix.csv</code> reference these IDs.</p>
+
+<h2 id="format">Format</h2>
+
+<pre><code>E-NNN
+Type: code | config | metric | log | interview | benchmark
+Source: &lt;file:line or URL or command&gt;
+Collected on: YYYY-MM-DD
+Collector: name / agent
+Description: 1-2 lines
+Snapshot (optional): code block, screenshot, short output
+</code></pre>
+
+<h2 id="sample-entries-illustrative">Sample entries (illustrative)</h2>
+
+<h3 id="e-001-security">E-001 (security)</h3>
+
+<ul>
+<li><strong>Type:</strong> code</li>
+<li><strong>Source:</strong> <code>src/api/login/route.ts:42</code></li>
+<li><strong>Description:</strong> No rate limiting on the public login endpoint. An attacker can attempt unlimited credential combinations with no throttle or lockout.</li>
+</ul>
+
+<h3 id="e-002-quality">E-002 (quality)</h3>
+
+<ul>
+<li><strong>Type:</strong> metric</li>
+<li><strong>Source:</strong> <code>src/lib/logger.ts</code> (absent)</li>
+<li><strong>Description:</strong> No structured logging library present. All diagnostic output uses <code>console.log</code> scattered across 40+ files, with no log levels, correlation IDs, or machine-parseable format.</li>
+</ul>
+
+<h3 id="e-003-complexity">E-003 (complexity)</h3>
+
+<ul>
+<li><strong>Type:</strong> metric</li>
+<li><strong>Source:</strong> <code>src/components/Dashboard.tsx (1500+ LOC)</code></li>
+<li><strong>Description:</strong> Single component handles data fetching, routing logic, state management, and rendering for five distinct views. Cyclomatic complexity estimated at 60+. Classic god component - target for decomposition.</li>
+</ul>
+
+<blockquote>
+  <p>Real project examples will ship in 'examples/' as separate, properly anonymized case studies in v4 H1-H2.</p>
+</blockquote>
+
+<footer><span>Docs &middot; generated from 02-evidence-catalog.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

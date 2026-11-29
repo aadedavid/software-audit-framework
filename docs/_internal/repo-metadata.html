@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="3b6bb30c5acd21048d9fb01279cf6a95569fe4825f47276f3fd8df5554ff9ebd">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repo metadata to apply manually</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><a href="release-notes.html">Release notes</a> <strong>Repo metadata</strong></div>
+<h1 id="repo-metadata-to-apply-manually">Repo metadata to apply manually</h1>
+
+<p>The personal access token used by automation does not have <code>admin:repo</code> scope, so topics and description must be set via the GitHub UI or with an elevated token. Apply once.</p>
+
+<h2 id="description">Description</h2>
+
+<p>Open-source 360° software audit framework. Scanners find issues. SAF explains readiness. 12 axes, evidence-based, AI-runnable. MIT.</p>
+
+<h2 id="homepage">Homepage</h2>
+
+<p>https://github.com/aadedavid/software-audit-framework</p>
+
+<h2 id="topics-paste-into-settings-about-topics">Topics (paste into Settings, About, Topics)</h2>
+
+<pre><code>audit
+audit-framework
+code-quality
+software-quality
+security
+devsecops
+code-review
+production-readiness
+maturity-model
+claude-code
+ai-coding-tools
+mcp
+code-analysis
+owasp
+iso-25010
+dora-metrics
+developer-tools
+open-source-tools
+technical-debt
+software-architecture
+</code></pre>
+
+<h2 id="apply-via-cli-if-token-has-admin-scope">Apply via CLI (if token has admin scope)</h2>
+
+<div class="codehilite">
+<pre><span></span><code>gh<span class="w"> </span>repo<span class="w"> </span>edit<span class="w"> </span>aadedavid/software-audit-framework<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--description<span class="w"> </span><span class="s2">&quot;Open-source 360° software audit framework. Scanners find issues. SAF explains readiness. 12 axes, evidence-based, AI-runnable. MIT.&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--homepage<span class="w"> </span><span class="s2">&quot;https://github.com/aadedavid/software-audit-framework&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>audit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>audit-framework<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>code-quality<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>software-quality<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>security<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>devsecops<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>code-review<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>production-readiness<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>maturity-model<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>claude-code<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>ai-coding-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>mcp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>code-analysis<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>owasp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>iso-25010<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>dora-metrics<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>developer-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>open-source-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>technical-debt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--add-topic<span class="w"> </span>software-architecture
+</code></pre>
+</div>
+
+<h2 id="apply-via-ui-no-admin-token-needed">Apply via UI (no admin token needed)</h2>
+
+<ol>
+<li>Go to https://github.com/aadedavid/software-audit-framework</li>
+<li>Click the gear icon next to "About" on the right sidebar</li>
+<li>Paste the description and homepage above</li>
+<li>Add the 20 topics one by one (or paste the comma-separated list)</li>
+<li>Save</li>
+</ol>
+
+<h2 id="why-these-specific-topics">Why these specific topics</h2>
+
+<ul>
+<li><code>audit</code>, <code>audit-framework</code>, <code>code-quality</code>, <code>software-quality</code>: high-volume general search</li>
+<li><code>security</code>, <code>devsecops</code>, <code>owasp</code>: security audience</li>
+<li><code>code-review</code>, <code>production-readiness</code>, <code>maturity-model</code>: engineering leadership audience</li>
+<li><code>claude-code</code>, <code>ai-coding-tools</code>, <code>mcp</code>: AI-native dev tooling search</li>
+<li><code>code-analysis</code>, <code>iso-25010</code>, <code>dora-metrics</code>: standards-grounded audience</li>
+<li><code>developer-tools</code>, <code>open-source-tools</code>, <code>technical-debt</code>, <code>software-architecture</code>: broad reach</li>
+</ul>
+
+<p>GitHub allows up to 20 topics per repo. This list uses all 20 slots.</p>
+
+<h2 id="other-settings-to-enable-manually">Other settings to enable manually</h2>
+
+<ul>
+<li>Discussions: enable for community Q and A</li>
+<li>Security policy: already at <code>SECURITY.md</code>, link will appear automatically</li>
+<li>Code of Conduct: already at <code>CODE_OF_CONDUCT.md</code>, link will appear automatically</li>
+<li>Releases: tag v3.1.0 and v3.2.0 already exist, write a Release note for each via GitHub UI to populate the Releases tab</li>
+<li>Discussions categories: General, Ideas, Q and A, Show and tell</li>
+</ul>
+
+<h2 id="when-this-is-applied">When this is applied</h2>
+
+<p>Delete this file or move to <code>docs/operations/</code> as historical record.</p>
+
+<footer><span>Docs &middot; generated from repo-metadata.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

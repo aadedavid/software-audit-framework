@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="c612e2bd7197808eac99a96acfb5c5b8603873b4c146ef6816dfdad7574db262">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison: SAF and the audit ecosystem</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><a href="00-meta-framework.html">Meta framework</a> <a href="01-onboarding.html">Onboarding</a> <a href="02-evidence-catalog.html">Evidence catalog</a> <strong>Comparison</strong></div>
+<h1 id="comparison-saf-and-the-audit-ecosystem">Comparison: SAF and the audit ecosystem</h1>
+
+<p>The software audit ecosystem is not short of tools. SonarQube scans code quality and security hotspots. CodeQL traces data flows through an entire codebase. Snyk tracks vulnerable dependencies. Lighthouse measures frontend performance. OpenSSF Scorecard measures OSS health. DORA aggregates delivery velocity. Each of these tools does something genuinely well, and none of them should be replaced.</p>
+
+<p>SAF occupies a different layer. Its input is the evidence those tools produce - plus artifacts, interviews, and repository data that no single scanner touches. Its output is a single explainable readiness score across 12 axes, a prioritized risk register ordered by ROI, and a tier label that an engineering leader or acquirer can act on. The framing matters: tools generate signals. SAF generates judgment.</p>
+
+<p>Since the framework's first release, the audit ecosystem has expanded to include a new class of tools focused on AI and agent observability. Tools like DeepEval, Langfuse, Braintrust, and AgentDojo address eval coverage, production tracing, regression pipelines, and security benchmarking for LLM-based systems. The matrix below has been extended to include these tools alongside the original twelve.</p>
+
+<hr />
+
+<h2 id="at-a-glance-matrix">At-a-glance matrix</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>Layer</th>
+  <th>Score scope</th>
+  <th>Evidence-first</th>
+  <th>AI-runnable</th>
+  <th>Cross-domain</th>
+  <th>License</th>
+  <th>Pairs with SAF as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SonarQube / SonarCloud</td>
+  <td>Code</td>
+  <td>Quality + security hotspots</td>
+  <td>Yes (file:line)</td>
+  <td>No</td>
+  <td>No</td>
+  <td>LGPL core; analyzers SSALv1 (Nov 2024)</td>
+  <td>Code quality + maintainability signal</td>
+</tr>
+<tr>
+  <td>CodeQL / GitHub Advanced Security</td>
+  <td>Code</td>
+  <td>Semantic SAST</td>
+  <td>Yes (query results)</td>
+  <td>No</td>
+  <td>No</td>
+  <td>GitHub-proprietary (paid org tier)</td>
+  <td>Deep SAST evidence for Security axis</td>
+</tr>
+<tr>
+  <td>Semgrep / Opengrep</td>
+  <td>Code</td>
+  <td>Custom SAST rules</td>
+  <td>Yes</td>
+  <td>Partial (CLI)</td>
+  <td>No</td>
+  <td>LGPL / MIT (Opengrep fork)</td>
+  <td>Targeted rule packs for Security axis</td>
+</tr>
+<tr>
+  <td>Snyk</td>
+  <td>Dependencies + containers</td>
+  <td>CVE + SBOM</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td>No (SCA only)</td>
+  <td>Commercial (free tier limited)</td>
+  <td>Dependency vulnerability evidence</td>
+</tr>
+<tr>
+  <td>Mend / Checkmarx</td>
+  <td>Dependencies + SAST</td>
+  <td>CVE + code issues</td>
+  <td>Yes</td>
+  <td>No</td>
+  <td>No</td>
+  <td>Commercial</td>
+  <td>Enterprise SCA + SAST signal</td>
+</tr>
+<tr>
+  <td>CAST Highlight</td>
+  <td>Code portfolio</td>
+  <td>ISO 5055 + tech debt</td>
+  <td>Partial</td>
+  <td>No</td>
+  <td>Code-only</td>
+  <td>Commercial</td>
+  <td>Portfolio health baseline</td>
+</tr>
+<tr>
+  <td>Lighthouse / PageSpeed</td>
+  <td>Frontend</td>
+  <td>Core Web Vitals + a11y</td>
+  <td>Yes</td>
+  <td>Yes (CLI/API)</td>
+  <td>No (FE only)</td>
+  <td>Apache-2</td>
+  <td>Performance axis, frontend slice</td>
+</tr>
+<tr>
+  <td>DORA / Four Keys</td>
+  <td>Delivery</td>
+  <td>5 delivery metrics</td>
+  <td>Aggregate only</td>
+  <td>No</td>
+  <td>No (delivery only)</td>
+  <td>Apache-2 (Four Keys impl)</td>
+  <td>DevEx and delivery axis evidence</td>
+</tr>
+<tr>
+  <td>OpenSSF Scorecard</td>
+  <td>OSS posture</td>
+  <td>19 OSS health checks</td>
+  <td>Yes</td>
+  <td>Yes (CLI)</td>
+  <td>No (OSS only)</td>
+  <td>Apache-2</td>
+  <td>Legal + OSS axis evidence</td>
+</tr>
+<tr>
+  <td>SLSA framework</td>
+  <td>Supply chain</td>
+  <td>Provenance levels 1-4</td>
+  <td>Yes (attestations)</td>
+  <td>Partial</td>
+  <td>No (supply chain)</td>
+  <td>Apache-2</td>
+  <td>Supply chain evidence for Security axis</td>
+</tr>
+<tr>
+  <td>ISO/IEC 25010</td>
+  <td>Standard</td>
+  <td>Quality model (8 characteristics)</td>
+  <td>N/A - standard</td>
+  <td>N/A</td>
+  <td>Yes (model only)</td>
+  <td>ISO (paid standard)</td>
+  <td>Quality axis rubric basis</td>
+</tr>
+<tr>
+  <td>IFPUG / COSMIC</td>
+  <td>Standard</td>
+  <td>Function Point sizing</td>
+  <td>N/A - standard</td>
+  <td>N/A</td>
+  <td>No (size only)</td>
+  <td>Paid certifications</td>
+  <td>Complexity axis sizing reference</td>
+</tr>
+<tr>
+  <td>DeepEval</td>
+  <td>AI/agent evaluation</td>
+  <td>50+ LLM eval metrics (faithfulness, hallucination, bias, toxicity, agent tracing)</td>
+  <td>Yes (pass/fail per metric)</td>
+  <td>Yes (pytest-native)</td>
+  <td>No (LLM/agent only)</td>
+  <td>Apache-2</td>
+  <td>Evidence feed-in for <code>/audit-ai-readiness</code> AI-3 and AI-5</td>
+</tr>
+<tr>
+  <td>Langfuse</td>
+  <td>LLM observability</td>
+  <td>Production traces, prompt versioning, cost tracking, user feedback, dataset eval</td>
+  <td>Yes (trace per call)</td>
+  <td>Partial (SDK + API)</td>
+  <td>No (LLM/agent only)</td>
+  <td>MIT (self-hostable)</td>
+  <td>Evidence feed-in for <code>/audit-ai-readiness</code> AI-5 and <code>/audit-scalability</code></td>
+</tr>
+<tr>
+  <td>Braintrust</td>
+  <td>LLM observability + eval pipeline</td>
+  <td>Production trace to eval dataset conversion, LLM/code/human scoring, AI Loop scorer generation</td>
+  <td>Yes (trace becomes regression test)</td>
+  <td>Yes (SDK)</td>
+  <td>No (LLM/agent only)</td>
+  <td>Commercial with open eval primitives</td>
+  <td>Evidence pipeline for <code>/audit-ai-readiness</code> AI-5 and AI-8</td>
+</tr>
+<tr>
+  <td>AgentDojo</td>
+  <td>Agent security benchmark</td>
+  <td>97 realistic tasks, 629 security test cases (prompt injection attacks/defenses)</td>
+  <td>Yes (attack success rate)</td>
+  <td>Yes (benchmark runner)</td>
+  <td>No (agent security only)</td>
+  <td>Open source</td>
+  <td>Evidence feed-in for <code>/audit-ai-readiness</code> AI-4</td>
+</tr>
+<tr>
+  <td><strong>SAF</strong></td>
+  <td><strong>System (12 axes)</strong></td>
+  <td><strong>0-100 unified score</strong></td>
+  <td><strong>Yes (E-NNN catalog)</strong></td>
+  <td><strong>Yes (AI-native)</strong></td>
+  <td><strong>Yes</strong></td>
+  <td><strong>MIT</strong></td>
+  <td><strong>Orchestration + judgment layer</strong></td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="tool-by-tool">Tool-by-tool</h2>
+
+<h3 id="sonarqube-sonarcloud">SonarQube / SonarCloud</h3>
+
+<p>SonarQube is the de-facto standard for continuous code quality analysis on pull requests. It detects code smells, duplications, complexity violations, and security hotspots across a wide range of languages using static analysis. SonarCloud extends this to a hosted SaaS model with direct GitHub and GitLab integration. The tool is exceptionally good at catching issues early in the development cycle at the line-of-code level, and its quality gate mechanism integrates cleanly into CI pipelines. What it does not cover: delivery velocity, dependency vulnerabilities in depth, system architecture, operational readiness, frontend runtime performance, or anything that requires cross-domain judgment. It answers "are there problems in this file?" not "is this system ready?". Note on licensing: as of November 2024, the core remains LGPLv3 but bundled analyzers moved to the Sonar Source-Available License v1 (SSALv1), which restricts use in competing products.</p>
+
+<p><strong>How SAF complements:</strong> SAF ingests SonarQube quality gate reports as E-NNN evidence items for the Code Quality and Maintainability axis, contextualizes them against the project archetype, and cross-references them with complexity and test coverage findings from other axes.</p>
+
+<hr />
+
+<h3 id="codeql-github-advanced-security">CodeQL / GitHub Advanced Security</h3>
+
+<p>CodeQL is a semantic code analysis engine developed by GitHub that treats code as queryable data. Rather than matching patterns syntactically, it builds a code database and allows researchers and automated pipelines to write dataflow queries - for example, to trace untrusted user input from an HTTP handler all the way to a SQL sink. This makes it significantly more powerful than pattern-based SAST for finding complex vulnerability classes like injection and path traversal. It is available natively in GitHub Actions for public repos, and via GitHub Advanced Security (paid) for private enterprise repos. It does not address dependency vulnerabilities, delivery metrics, operational readiness, or any non-code dimension of readiness.</p>
+
+<p><strong>How SAF complements:</strong> CodeQL query results serve as high-confidence evidence for the Security and Privacy axis, particularly for data-flow vulnerabilities that surface-level scanners miss. SAF weighs these findings differently from style warnings, adjusting the axis score based on severity and confidence.</p>
+
+<hr />
+
+<h3 id="semgrep-opengrep">Semgrep / Opengrep</h3>
+
+<p>Semgrep is a lightweight, fast SAST engine built around human-readable pattern rules. Its key strength is that security teams can write custom rules in minutes, targeting project-specific patterns - internal API misuse, framework-specific antipatterns, or policy violations not covered by generic rulesets. Opengrep is the community-driven fork of Semgrep created after Semgrep Inc. changed its OSS licensing terms in 2024; it preserves the original LGPL/MIT approach and is maintained by an independent foundation. Both tools shine in CI pipelines where speed matters and custom rules add value. They are not threat-modeling tools, they do not track dependencies, and their coverage depends entirely on what rules are enabled.</p>
+
+<p><strong>How SAF complements:</strong> Semgrep / Opengrep rule violations feed the Security axis as targeted evidence items. SAF's security audit maps each finding to the relevant OWASP ASVS 5.0 control and assigns a priority score based on impact, not just severity label.</p>
+
+<hr />
+
+<h3 id="snyk">Snyk</h3>
+
+<p>Snyk is a commercial developer security platform focused primarily on software composition analysis (SCA) - identifying known vulnerabilities in open-source dependencies - plus container image scanning and some IaC policy checks. Its strength is developer experience: it integrates at the IDE, PR, and CI level with actionable fix advice and upgrade paths. It maintains its own vulnerability database that often has faster CVE coverage than NVD for popular ecosystems. The free tier is limited in scan frequency and project count for private repos. Snyk does not assess code quality, delivery velocity, system architecture, or operational maturity.</p>
+
+<p><strong>How SAF complements:</strong> Snyk SBOM and vulnerability reports contribute evidence for the Legal, Compliance and OSS axis and for the Security axis. SAF normalizes these findings against the archetype's risk tolerance and flags whether known-critical CVEs are in transitive or direct dependencies.</p>
+
+<hr />
+
+<h3 id="mend-formerly-whitesource-and-checkmarx">Mend (formerly WhiteSource) and Checkmarx</h3>
+
+<p>Mend is an enterprise SCA platform with deep license compliance features, often chosen by organizations that need defensible license inventory alongside dependency vulnerability tracking. Checkmarx is an enterprise SAST and DAST platform with a long track record in regulated industries (finance, healthcare), offering proprietary rules engines and compliance report templates. Both are commercial, require licensing agreements, and are typically deployed by security teams rather than individual engineers. They do not address delivery metrics, frontend performance, or cross-domain readiness.</p>
+
+<p><strong>Where SAF differs:</strong> For teams that already use Mend or Checkmarx, SAF accepts their exported reports as evidence inputs rather than replacing them. SAF adds the cross-domain orchestration and scoring layer those tools do not provide.</p>
+
+<hr />
+
+<h3 id="cast-highlight">CAST Highlight</h3>
+
+<p>CAST Highlight is a portfolio-level code analysis tool used primarily by enterprises and system integrators to assess the quality of acquired or inherited software. It measures against ISO 5055 (structural software quality), estimates technical debt in financial terms, and identifies high-risk code patterns. Its primary use case is due diligence, migration scoping, and portfolio governance across many applications simultaneously. It does not run in developer CI pipelines, does not address delivery or operational metrics, and its commercial licensing makes it inaccessible to indie teams.</p>
+
+<p><strong>How SAF complements:</strong> CAST Highlight portfolio exports can serve as the code quality and complexity evidence baseline for large acquisitions. SAF consumes this as a starting signal and extends the assessment with the seven non-code axes CAST does not cover.</p>
+
+<hr />
+
+<h3 id="lighthouse-pagespeed-insights">Lighthouse / PageSpeed Insights</h3>
+
+<p>Lighthouse is Google's open-source automated tool for auditing web page quality across five dimensions: performance (Core Web Vitals), accessibility (a subset of WCAG), best practices, SEO, and progressive web app compliance. PageSpeed Insights runs Lighthouse against a URL and adds real-user CrX data from the Chrome User Experience Report (CrUX). Both are excellent, widely understood, and automatable in CI. They measure only the frontend - a single URL at a time - and have no visibility into backend latency, database query plans, API contract compliance, delivery cadence, or security beyond surface-level best practices.</p>
+
+<p><strong>How SAF complements:</strong> Lighthouse scores and Core Web Vitals field data are primary evidence for the Performance axis. SAF correlates them with backend latency budgets and database query plan findings to give a full-stack performance picture rather than a frontend-only score.</p>
+
+<hr />
+
+<h3 id="dora-four-keys">DORA / Four Keys</h3>
+
+<p>DORA (DevOps Research and Assessment) is a research program that defines delivery performance metrics for software teams. The framework now tracks five metrics: deployment frequency, lead time for changes, change failure rate, failed deployment recovery time (formerly "mean time to restore"), and rework rate - the fifth metric, added in 2024, measures the proportion of deployments that address user-facing bugs rather than planned features. The open-source Four Keys project provides a data pipeline for computing these metrics from GitHub, GitLab, or Cloud Build event data. DORA metrics are aggregate delivery signals; they do not assess code quality, security posture, architecture, or product readiness.</p>
+
+<p><strong>How SAF complements:</strong> DORA metrics contribute evidence for the DevEx, Git and Release axis (5% of SAF 360 score in v4). SAF contextualizes them: an elite-tier DORA score in a system with a Critical security finding does not translate to overall readiness.</p>
+
+<hr />
+
+<h3 id="openssf-scorecard">OpenSSF Scorecard</h3>
+
+<p>OpenSSF Scorecard is an automated tool that measures the security health of open-source repositories across 19 checks (as of v5, with a v6 roadmap targeting expanded probes aligned to the OSPS Baseline in 2026). Checks cover topics such as branch protection, code review enforcement, CI test enforcement, dependency pinning, vulnerability disclosure policy, and binary artifact prevention. Each check scores 0-10. The tool is excellent for OSS maintainers and for enterprises evaluating OSS dependencies before adopting them. It is OSS-focused by design and does not address internal proprietary software, delivery velocity, frontend performance, or business readiness.</p>
+
+<p><strong>How SAF complements:</strong> Scorecard JSON output feeds the Legal, Compliance and OSS axis directly. For projects that distribute as open source, SAF maps each failing check to a priority finding in the risk register.</p>
+
+<hr />
+
+<h3 id="slsa-framework">SLSA framework</h3>
+
+<p>SLSA (Supply-chain Levels for Software Artifacts, pronounced "salsa") is an OpenSSF security framework that defines four provenance levels for build and release pipelines. Level 1 requires a signed build provenance statement; Level 4 requires hermetic, reproducible builds with two-party review of all changes. SLSA is implemented through attestations - signed metadata that consumers can verify. It directly addresses the software supply chain attack surface exposed by incidents like SolarWinds and XZ Utils. SLSA does not measure code quality, performance, or operational maturity; it is narrowly focused on build and release integrity.</p>
+
+<p><strong>How SAF complements:</strong> SLSA attestation presence and level contribute to the Security and Privacy axis and the Legal, Compliance and OSS axis. SAF checks SLSA level against the archetype profile - a public OSS library at SLSA Level 0 is a higher risk flag than a private internal tool at the same level.</p>
+
+<hr />
+
+<h3 id="isoiec-25010-quality-model">ISO/IEC 25010 (quality model)</h3>
+
+<p>ISO/IEC 25010 is not a tool - it is the international standard quality model for software product quality. The 2023 edition defines eight quality characteristics: functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, and flexibility. Each characteristic breaks into sub-characteristics. It does not scan code or produce scores; it provides the vocabulary and taxonomy that audit frameworks and tools reference when making quality claims. SAF's <code>/audit-quality</code> skill maps its rubric directly to ISO/IEC 25010 characteristics.</p>
+
+<p><strong>How SAF differs:</strong> SAF operationalizes ISO/IEC 25010 into a runnable rubric with AI-checkable questions per characteristic. The standard defines what quality means; SAF measures whether a specific system has it.</p>
+
+<hr />
+
+<h3 id="ifpug-cosmic-function-points-sizing-standards">IFPUG / COSMIC function points (sizing standards)</h3>
+
+<p>IFPUG Function Point Analysis and COSMIC Function Points are ISO-standardized methods for measuring software size independently of implementation technology or language. They count functional user requirements in terms of data movements or logical files. Certification and formal measurement require trained practitioners and paid certification bodies. These standards are used in contract management, outsourcing governance, and productivity benchmarking. They are not automated tools and do not assess quality, security, or operational readiness.</p>
+
+<p><strong>How SAF differs:</strong> SAF's complexity audit incorporates a lightweight function point estimate as one input to the Complexity and Size axis, without requiring certified practitioners. It is used for sizing context, not as a billing or contract metric.</p>
+
+<hr />
+
+<h3 id="deepeval">DeepEval</h3>
+
+<p>DeepEval is an open-source LLM evaluation framework that provides 50+ metrics for testing the output quality of language models and AI agents, including faithfulness (RAG grounding), answer relevancy, hallucination detection, bias, toxicity, and multi-step agent tracing. It integrates as a pytest plugin, meaning eval runs look like unit tests and fit naturally into CI pipelines. Engineers can define custom metrics using LLM-as-judge patterns or deterministic scorers depending on the dimension. DeepEval is well suited to teams building RAG applications or autonomous agents who need systematic pass/fail eval coverage before shipping. It does not address production observability, prompt versioning, cost tracking, or security robustness against adversarial inputs - it is an offline/pre-deployment evaluation layer, not a runtime one.</p>
+
+<p><strong>Where SAF pairs with DeepEval:</strong> DeepEval metric results serve as evidence for the <code>/audit-ai-readiness</code> skill's AI-3 sub-dimension (safety-as-code, automated guardrail verification) and AI-5 (eval observability). SAF maps each failing metric to a numbered evidence item and contextualizes it against the system's declared risk tolerance and use-case classification.</p>
+
+<hr />
+
+<h3 id="langfuse">Langfuse</h3>
+
+<p>Langfuse is an open-source LLM observability platform that records every call to a language model in production as a structured trace, capturing prompt versions, token counts, latency, cost, and optional user feedback. It supports prompt versioning so teams can compare response quality across prompt iterations using the same trace dataset, and it includes a dataset-based eval runner for converting production traces into regression suites. Langfuse can be self-hosted under the MIT license or used as a managed SaaS. It is the right tool when a team needs to debug a production quality regression, audit cost attribution per feature, or build a feedback loop from real users into the eval dataset. It does not evaluate model safety or robustness systematically, does not benchmark agents against adversarial attacks, and provides no signal about the non-LLM dimensions of system readiness.</p>
+
+<p><strong>Where SAF pairs with Langfuse:</strong> Langfuse trace exports feed the <code>/audit-ai-readiness</code> AI-5 sub-dimension (eval observability) and contribute latency and cost data to the <code>/audit-scalability</code> three pillars (capacity, cost efficiency, operational ceiling). SAF uses these signals as runtime evidence to complement the offline eval coverage supplied by tools like DeepEval.</p>
+
+<hr />
+
+<h3 id="braintrust">Braintrust</h3>
+
+<p>Braintrust is a commercial LLM observability and evaluation platform that specializes in the production-trace-to-regression-test pipeline. Its differentiating feature is the ability to take a production trace that caused a user complaint or unexpected output and convert it into a scored eval case with one click, building a continuously growing regression dataset from real traffic rather than hand-curated examples. It supports LLM-as-judge, code-based, and human scoring in the same experiment, and its AI Loop feature can auto-generate scorer logic from a description. Braintrust is a strong fit for teams that have moved past initial evals and want an integrated dataset management and prompt experimentation workflow. Its open eval primitives are available under a permissive license, but the full platform is commercial. It does not cover security, architecture, delivery metrics, or any dimension outside the LLM/agent quality loop.</p>
+
+<p><strong>Where SAF pairs with Braintrust:</strong> Braintrust experiment results and production trace datasets provide evidence for the <code>/audit-ai-readiness</code> AI-5 sub-dimension (eval observability) and AI-8 (decision audit trail - whether AI outputs affecting users are logged and reviewable). SAF contextualizes whether the team's eval coverage is proportional to the risk level of the AI-assisted decisions in scope.</p>
+
+<hr />
+
+<h3 id="agentdojo">AgentDojo</h3>
+
+<p>AgentDojo is an academic benchmark and open-source evaluation framework for measuring the prompt injection robustness of AI agents. Developed at ETH Zurich and published at NeurIPS 2024 (arXiv:2406.13352), it defines 97 realistic agentic tasks across domains such as travel booking, banking, and email management, paired with 629 injected adversarial test cases that attempt to hijack agent behavior through malicious content in tool outputs or environment data. It reports attack success rate and utility preservation, giving a concrete, reproducible number for how well a given agent defends against indirect prompt injection. AgentDojo is narrowly focused: it benchmarks agent security, not general LLM quality, cost, observability, or any non-agent system dimension.</p>
+
+<p><strong>Where SAF pairs with AgentDojo:</strong> AgentDojo benchmark results are evidence for the <code>/audit-ai-readiness</code> AI-4 sub-dimension (prompt injection robustness). SAF maps the attack success rate against the agent's deployment context - an agent with access to financial transaction tools warrants a stricter acceptance threshold than one that only reads public data.</p>
+
+<hr />
+
+<h2 id="when-to-reach-for-each">When to reach for each</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Scenario</th>
+  <th>Best fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Continuous code quality gates on every PR</td>
+  <td>SonarQube / SonarCloud</td>
+</tr>
+<tr>
+  <td>Deep semantic vulnerability analysis (data-flow, injection)</td>
+  <td>CodeQL / GitHub Advanced Security</td>
+</tr>
+<tr>
+  <td>Custom SAST rules for in-house frameworks or policies</td>
+  <td>Semgrep or Opengrep</td>
+</tr>
+<tr>
+  <td>Dependency and container vulnerability scanning</td>
+  <td>Snyk, or OSV-Scanner for a free alternative</td>
+</tr>
+<tr>
+  <td>OSS health and supply chain posture for a public repo</td>
+  <td>OpenSSF Scorecard + SLSA attestations</td>
+</tr>
+<tr>
+  <td>Frontend performance in production with real-user data</td>
+  <td>Lighthouse + Core Web Vitals RUM (CrUX)</td>
+</tr>
+<tr>
+  <td>Delivery velocity and engineering throughput</td>
+  <td>DORA / Four Keys</td>
+</tr>
+<tr>
+  <td>Portfolio-level due diligence across many codebases</td>
+  <td>CAST Highlight</td>
+</tr>
+<tr>
+  <td>Full system readiness before launch, acquisition, or first paying customer</td>
+  <td>SAF</td>
+</tr>
+<tr>
+  <td>Regulatory compliance audit with documented evidence chain</td>
+  <td>SAF, consuming ASVS 5.0 controls and Snyk/CodeQL exports</td>
+</tr>
+<tr>
+  <td>Test LLM/agent responses with pass/fail metrics before shipping</td>
+  <td>DeepEval</td>
+</tr>
+<tr>
+  <td>Trace production LLM calls and convert real-traffic failures into regression tests</td>
+  <td>Langfuse + Braintrust</td>
+</tr>
+<tr>
+  <td>Test prompt injection defenses against a realistic adversarial task suite</td>
+  <td>AgentDojo</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+
+<h2 id="closing">Closing</h2>
+
+<p>SAF does not replace any of the tools described above. It is the orchestration and judgment layer that sits above them. A mature engineering team running SonarQube, Snyk, and Lighthouse in CI gets significantly more value from SAF by feeding those outputs into the 12-axis evidence catalog rather than reading three separate dashboards. A team running nothing yet gets the same value by letting SAF's AI-runnable audits gather evidence from the repository, configuration files, and interviews directly.</p>
+
+<p>The goal is a single defensible answer to the question "is this system ready?" - with every score traced to numbered evidence, every weight declared, and every finding ordered by the ROI of fixing it. No single scanner answers that question. SAF does.</p>
+
+<footer><span>Docs &middot; generated from comparison.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>
