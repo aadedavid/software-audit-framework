@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="cfa030138f744184ef34a93df8bc28194974a0c404a0a7a7c6cc3006daa8645c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes (drafts for GitHub Releases UI)</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><strong>Release notes</strong> <a href="repo-metadata.html">Repo metadata</a></div>
+<h1 id="release-notes-drafts-for-github-releases-ui">Release notes (drafts for GitHub Releases UI)</h1>
+
+<p>These are pre-written release notes to paste into the GitHub Releases page when promoting a tag to a Release. Tags <code>v3.1.0</code> and <code>v3.2.0</code> already exist on origin; the Releases page is empty until the maintainer creates a release entry from each tag.</p>
+
+<h2 id="apply-via-ui">Apply via UI</h2>
+
+<ol>
+<li>Go to https://github.com/aadedavid/software-audit-framework/releases/new</li>
+<li>Choose the tag (e.g., <code>v3.1.0</code>)</li>
+<li>Title: copy from the section below</li>
+<li>Body: copy the markdown from the section below</li>
+<li>Mark as latest if it is the most recent</li>
+<li>Publish</li>
+</ol>
+
+<h2 id="or-apply-via-cli-requires-admin-scope-on-the-token">Or apply via CLI (requires admin scope on the token)</h2>
+
+<div class="codehilite">
+<pre><span></span><code>gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>v3.1.0<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;v3.1.0 initial public release&quot;</span><span class="w"> </span>--notes-file<span class="w"> </span>&lt;<span class="o">(</span>cat<span class="w"> </span>docs/_internal/release-notes.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;/^## v3.1.0/,/^## v/p&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span>-1<span class="o">)</span>
+gh<span class="w"> </span>release<span class="w"> </span>create<span class="w"> </span>v3.2.0<span class="w"> </span>--title<span class="w"> </span><span class="s2">&quot;v3.2.0 first two public case studies&quot;</span><span class="w"> </span>--notes-file<span class="w"> </span>&lt;<span class="o">(</span>cat<span class="w"> </span>docs/_internal/release-notes.md<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;/^## v3.2.0/,/^## v/p&#39;</span><span class="o">)</span>
+</code></pre>
+</div>
+
+<hr />
+
+<h2 id="v310-release-body">v3.1.0 release body</h2>
+
+<h3 id="what-is-in-this-release">What is in this release</h3>
+
+<p>The Software Audit Framework opens to the public.</p>
+
+<ul>
+<li>Tagline: <strong>Scanners find issues. SAF explains readiness.</strong></li>
+<li>7 audit skills: <code>audit-quality</code>, <code>audit-complexity</code>, <code>audit-security</code>, <code>audit-performance</code>, <code>audit-scalability</code>, <code>audit-mobile</code>, <code>audit-completeness</code>, plus master orchestrator <code>sw-quality-assessment</code></li>
+<li>11 templates and 3 framework documents in English</li>
+<li><code>bootstrap/init-saf.sh</code> to scaffold SAF in any repo</li>
+<li>README documents the v4 vision: 12-axis SAF 360 Score, 6 archetype profiles, decision-support disclaimer, three co-equal outputs, SAF Lite plan</li>
+<li>Code of Conduct (Contributor Covenant 2.1) and responsible disclosure policy</li>
+</ul>
+
+<h3 id="roadmap">Roadmap</h3>
+
+<ul>
+<li>v4.0 (H2, May to July 2026): formal 12-axis SAF 360 Score, 3 new audit skills (spec alignment, operational readiness, delivery devex), CLI <code>npx saf audit --profile</code>, Risk Register output, archetype weight tables, second public case study</li>
+<li>v4.1 to 4.2 (H3, July to October 2026): SAF Lite for indie founders, audit-oss-readiness, audit-ai-readiness, 3-4 reference adapters (Semgrep, OpenSSF Scorecard, Lighthouse, npm audit)</li>
+</ul>
+
+<p>See <code>CHANGELOG.md</code> for the full roadmap.</p>
+
+<h3 id="quickstart">Quickstart</h3>
+
+<div class="codehilite">
+<pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/aadedavid/software-audit-framework.git
+<span class="nb">cd</span><span class="w"> </span>software-audit-framework
+bash<span class="w"> </span>bootstrap/init-saf.sh<span class="w"> </span>/path/to/your/project
+</code></pre>
+</div>
+
+<p>Then invoke the master orchestrator from Claude Code: <code>/sw-quality-assessment</code>.</p>
+
+<hr />
+
+<h2 id="v320-release-body">v3.2.0 release body</h2>
+
+<h3 id="what-is-in-this-release-2">What is in this release</h3>
+
+<p>First two public case studies under <code>examples/</code>, demonstrating SAF audits on real AI-native systems. Both follow strict redaction policy: no file paths, no code, no vulnerability specifics, no vendor names, no credentials.</p>
+
+<h4 id="case-study-1-ai-builder-os-47-of-100-beta-tier">Case study 1: ai-builder-os (47 of 100, Beta tier)</h4>
+
+<p>Agentic system for idea-to-deploy automation. Highlights the production-hardened agent loop versus operational hygiene gap pattern. 27 findings across 6 axes (mobile excluded as not applicable).</p>
+
+<p><a href="https://github.com/aadedavid/software-audit-framework/tree/main/examples/ai-builder-os-2026-04"><code>examples/ai-builder-os-2026-04/</code></a></p>
+
+<h4 id="case-study-2-atlas-nexus-386-of-100-beta-tier">Case study 2: atlas-nexus (38.6 of 100, Beta tier)</h4>
+
+<p>AI-native personal knowledge platform with multi-stage LLM processing (enrichment, ranking, synthesis, insights). Surfaces AI-specific risks (prompt injection, unbounded LLM cost) that traditional security frameworks do not cover. 25 findings.</p>
+
+<p><a href="https://github.com/aadedavid/software-audit-framework/tree/main/examples/atlas-nexus-2026-04"><code>examples/atlas-nexus-2026-04/</code></a></p>
+
+<h3 id="what-each-case-study-contains">What each case study contains</h3>
+
+<p>7 deliverables per case study:</p>
+
+<ul>
+<li><code>README.md</code>: project vision, tech stack, top-line score, method statement</li>
+<li><code>executive-summary.md</code>: 2-page narrative with top 5 strengths and top 5 risks</li>
+<li><code>per-axis-scores.md</code>: 6 to 7 axes with score, paraphrased rationale, confidence level</li>
+<li><code>heatmap.md</code>: axis-by-severity matrix</li>
+<li><code>findings-summary.md</code>: aggregate counts and top 5 finding categories</li>
+<li><code>action-plan.md</code>: 3 horizons (0-4 weeks, 1-3 months, 3-12 months) in categories</li>
+<li><code>audit-method.md</code>: framework version, date, redaction policy, limitations</li>
+</ul>
+
+<h3 id="why-these-case-studies-matter">Why these case studies matter</h3>
+
+<p>They demonstrate dogfooding (SAF was used to audit two real systems by the framework author) and serve as the public hero examples for the framework launch. Future case studies, community-contributed or anonymized OSS audits, follow the same redaction policy documented in <code>examples/README.md</code>.</p>
+
+<h3 id="what-is-next">What is next</h3>
+
+<p>v4.0 (H2, May to July 2026): formal 12-axis SAF 360 Score, 3 new audit skills, CLI, Risk Register output, archetype weight tables. See <code>CHANGELOG.md</code>.</p>
+
+<footer><span>Docs &middot; generated from release-notes.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

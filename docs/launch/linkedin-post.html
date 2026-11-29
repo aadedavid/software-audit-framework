@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="25d7e823894591545d71d8d086f588353344cbfa9a8e7b67c5b1465b7d34ad47">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn post - SAF v3.2 launch</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><a href="devto-article.html">Devto article</a> <strong>Linkedin post</strong> <a href="show-hn.html">Show hn</a> <a href="twitter-thread.html">Twitter thread</a></div>
+<h1 id="linkedin-post-saf-v32-launch">LinkedIn post - SAF v3.2 launch</h1>
+
+<hr />
+
+<p>Before approving a launch, clearing a system for acquisition due diligence, or committing the next quarter's roadmap investment, there is one question that tends to stop a room: "is this software actually production-ready?" Most teams cannot answer it with a single defensible number.</p>
+
+<p>The tools exist - SonarQube, Snyk, Lighthouse, DORA dashboards, OpenSSF Scorecard - but each answers a slice. Code quality is separate from security. Security is separate from delivery velocity. Delivery velocity is separate from commercial and legal readiness. The result is a multi-week synthesis exercise, usually spreadsheet-driven, that ends in a judgment that is hard to justify and impossible to track over time.</p>
+
+<p>SAF (Software Audit Framework) is an open-source framework designed to close that gap. It is vendor-neutral and evidence-based: it reads signals from your existing tools and produces a single 0-100 score across 12 weighted axes (code quality, complexity, security, performance, scalability, reliability, testing, developer experience, specification alignment, completeness, commercial readiness, and legal/OSS compliance). Every axis score traces to numbered evidence in a catalog - "why 47?" has a precise answer. Every finding is ordered by a priority formula (impact times probability times inverse effort) so the action backlog is sorted by ROI before the meeting starts.</p>
+
+<p>The framework is designed to run with AI agents. Today it runs as seven Claude Code audit skills, covering quality (ISO/IEC 25010), complexity (McCabe, Cognitive Complexity, Function Points), security (OWASP ASVS 5.0 + STRIDE + LGPD/GDPR), performance (Core Web Vitals, latency budgets, query plans), scalability (DORA 5 metrics, SLO/error budgets, chaos readiness), mobile (OWASP MASVS across four paradigms), and completeness. A formal CLI (<code>npx saf audit --profile</code>) and a structured Risk Register output are v4 deliverables targeting H2 2026 (May-July). SAF Lite - a lighter archetype profile for early-stage and indie products - and an AI-readiness skill land in H3 (July-October 2026). Both timelines are public in the CHANGELOG.</p>
+
+<p>The framework is MIT-licensed and open for contribution. Two dogfooding case studies are live in the repository - real AI-native systems audited cold, with scores redacted to protect IP but methodology fully visible: examples/ai-builder-os-2026-04 (47/100, Beta) and examples/atlas-nexus-2026-04 (38.6/100, Beta). The repo is at https://github.com/aadedavid/software-audit-framework. v4 roadmap is in the README and CHANGELOG.</p>
+
+<p>If you are carrying a backlog of audit ad-hoc spreadsheets, take a look. Feedback welcome.</p>
+
+<hr />
+
+<h2 id="posting-tips">Posting tips</h2>
+
+<ul>
+<li>Best window: Tuesday or Wednesday morning, 7-9am in your timezone (LinkedIn's algorithm favors early-week, early-morning posts for professional content)</li>
+<li>Tag relevant communities or accounts once, with substantive context: mention DORA when linking to the delivery/DevEx axis, OpenSSF when referencing the OSS compliance axis, OWASP when mentioning the security skill - not as a spray, but as a genuine signal that the content is relevant</li>
+<li>A short comment from yourself in the first 30 minutes (e.g., a one-line note on the hardest design decision - the 12-axis weight model) increases reach before the algorithm stabilizes the post</li>
+<li>Avoid posting during lunch or Friday afternoons; engagement drops sharply for technical content outside the Tuesday-Thursday morning window</li>
+</ul>
+
+<footer><span>Docs &middot; generated from linkedin-post.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>

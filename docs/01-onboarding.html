@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="render-docs-sha256" content="9810a24d740ed49f289d669b26d705ed063dfae67ca9555f0ea0830e7af57d9f">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 - Onboarding: how to run an audit from scratch</title>
+<style>
+:root{
+  --bg:#EEF0F2; --surface:#FFFFFF; --ink:#1A1F24; --muted:#5B6570; --line:#E3E6EA;
+  --accent:#2A6F97; --accent2:#B4884D; --radius:8px;
+  --serif:Georgia,'Times New Roman',serif; --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.sheet{max-width:880px;margin:26px auto;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 1px 3px rgba(16,24,32,.05),0 14px 44px rgba(16,24,32,.08);padding:52px 60px 60px}
+@media(max-width:720px){.sheet{padding:30px 22px;margin:0;border-radius:0}}
+.brandbar{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 14px}
+.brandbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);display:inline-block}
+h1{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:0 0 22px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:-.01em}
+h2:first-of-type{border-top:none;padding-top:0}
+h3{font-size:15.5px;font-weight:700;margin:22px 0 6px}
+h4{font-size:13.5px;font-weight:700;margin:16px 0 4px;color:var(--muted);letter-spacing:.02em}
+p{margin:0 0 12px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, transparent)}
+strong{color:var(--ink)}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:3px 0}
+code{background:color-mix(in srgb, var(--accent) 8%, var(--surface));border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:13px;font-family:"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:color-mix(in srgb, var(--ink) 10%, var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+pre code{background:none;border:none;color:inherit;padding:0}
+blockquote{margin:0 0 14px;padding:12px 18px;background:color-mix(in srgb, var(--accent) 9%, var(--surface));border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0}
+blockquote p{margin:0 0 8px}blockquote p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:13.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;border-bottom:2px solid color-mix(in srgb, var(--accent) 25%, transparent);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+em{color:var(--muted)}
+.docnav{font-size:12px;color:var(--muted);margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.docnav a{margin-right:14px;white-space:nowrap}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media print{body{background:#fff}.sheet{box-shadow:none;border:none;margin:0;max-width:none;padding:0}}
+.docmeta{margin:0 0 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.docmeta>summary{cursor:pointer;padding:9px 14px;font-size:12.5px;color:var(--muted);letter-spacing:.02em;user-select:none}
+.docmeta>summary:hover{color:var(--ink)}
+.docmeta[open]>summary{border-bottom:1px solid var(--line)}
+.docmeta-table{margin:0;font-size:12.5px;display:table}
+.docmeta-table th{width:150px;color:var(--muted);font-weight:600;vertical-align:top;white-space:nowrap}
+.docmeta-table tr:last-child th,.docmeta-table tr:last-child td{border-bottom:none}
+</style></head>
+<body><div class="sheet">
+<div class="brandbar"><span class="dot"></span>Docs</div>
+<div class="docnav"><a href="00-meta-framework.html">Meta framework</a> <strong>Onboarding</strong> <a href="02-evidence-catalog.html">Evidence catalog</a> <a href="comparison.html">Comparison</a></div>
+<h1 id="01-onboarding-how-to-run-an-audit-from-scratch">01 - Onboarding: how to run an audit from scratch</h1>
+
+<p>Practical guide for running the 3 specialized audits plus consolidated deliverables on a new project, or on the same project at a new date.</p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+
+<ul>
+<li>Read access to the audited project's codebase (read-only is fine).</li>
+<li>Access to production metrics if available (Vercel/GCP/AWS console, DORA metrics).</li>
+<li>Access to Sentry/Datadog/New Relic if available.</li>
+<li>~1 focused workday for a full cycle.</li>
+</ul>
+
+<h2 id="step-1-setup-30-min">Step 1: setup (30 min)</h2>
+
+<ol>
+<li>Copy <code>docs/audits/</code> to the target repo (if this is a new project).</li>
+<li>Create folder <code>results/YYYY-MM-DD/{quality,complexity,security,consolidated}/</code> with today's date.</li>
+<li>Open <code>02-evidence-catalog.md</code> and start logging evidence entries with IDs E-001, E-002, etc.</li>
+</ol>
+
+<h2 id="step-2-collect-automatable-evidence-1-2h">Step 2: collect automatable evidence (1-2h)</h2>
+
+<p>Run the commands below and save output to <code>02-evidence-catalog.md</code>.</p>
+
+<h3 id="size-structure">Size + structure</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Total LOC</span>
+cloc<span class="w"> </span>--include-ext<span class="o">=</span>ts,tsx,py,sql<span class="w"> </span>src/
+
+<span class="c1"># Top 20 files by LOC</span>
+find<span class="w"> </span>src<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.ts&quot;</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.tsx&quot;</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+
+<span class="c1"># Files with &gt;800 LOC (refactor candidates)</span>
+find<span class="w"> </span>src<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.ts&quot;</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.tsx&quot;</span><span class="w"> </span><span class="se">\)</span><span class="w"> </span>-exec<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span><span class="o">{}</span><span class="w"> </span>+<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;$1 &gt; 800&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
+</code></pre>
+</div>
+
+<h3 id="cyclomatic-cognitive-complexity">Cyclomatic + cognitive complexity</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># JS/TS: use lizard or sonar-scanner</span>
+lizard<span class="w"> </span>src<span class="w"> </span>--CCN<span class="w"> </span><span class="m">10</span><span class="w"> </span>-l<span class="w"> </span>javascript<span class="w"> </span>-l<span class="w"> </span>typescript
+
+<span class="c1"># Python (ML sidecar): radon</span>
+radon<span class="w"> </span>cc<span class="w"> </span>-a<span class="w"> </span>-s<span class="w"> </span>ml/scripts/
+
+<span class="c1"># Cognitive (TypeScript): eslint with sonarjs rule</span>
+npx<span class="w"> </span>eslint<span class="w"> </span>--ext<span class="w"> </span>.ts,.tsx<span class="w"> </span>--no-eslintrc<span class="w"> </span>--rulesdir<span class="w"> </span>scripts/eslint-rules<span class="w"> </span>src/
+</code></pre>
+</div>
+
+<h3 id="tech-debt-markers">Tech debt markers</h3>
+
+<div class="codehilite">
+<pre><span></span><code>grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">&quot;any|@ts-ignore|@ts-expect-error|eslint-disable|TODO|FIXME|HACK|XXX&quot;</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+grep<span class="w"> </span>-rE<span class="w"> </span><span class="s2">&quot;console\.(log|error|warn)&quot;</span><span class="w"> </span>src/<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre>
+</div>
+
+<h3 id="dependency-security-scan">Dependency / security scan</h3>
+
+<div class="codehilite">
+<pre><span></span><code>npm<span class="w"> </span>audit<span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span>audit-npm.json
+npx<span class="w"> </span>trufflehog<span class="w"> </span>git<span class="w"> </span>file://.<span class="w"> </span>--no-update<span class="w"> </span>--max-depth<span class="o">=</span><span class="m">50</span>
+npx<span class="w"> </span>semgrep<span class="w"> </span>--config<span class="o">=</span>auto<span class="w"> </span>src/<span class="w"> </span>&gt;<span class="w"> </span>semgrep.json
+</code></pre>
+</div>
+
+<h3 id="dora-metrics">DORA metrics</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Deploy frequency (last 30 days)</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--since<span class="o">=</span><span class="s2">&quot;30 days ago&quot;</span><span class="w"> </span>--all<span class="w"> </span>--grep<span class="o">=</span><span class="s2">&quot;Merge pull request&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+
+<span class="c1"># Lead time (PR open to merge)</span>
+gh<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>--state<span class="o">=</span>merged<span class="w"> </span>--limit<span class="o">=</span><span class="m">20</span><span class="w"> </span>--json<span class="w"> </span>createdAt,mergedAt<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>jq<span class="w"> </span><span class="s1">&#39;.[] | (.mergedAt | fromdate) - (.createdAt | fromdate) | . / 3600&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>awk<span class="w"> </span><span class="s1">&#39;{s+=$1;n++} END {print s/n &quot; hours average&quot;}&#39;</span>
+</code></pre>
+</div>
+
+<h3 id="tests-ci">Tests + CI</h3>
+
+<div class="codehilite">
+<pre><span></span><code><span class="c1"># Test file count</span>
+find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.test.ts&quot;</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.test.tsx&quot;</span><span class="w"> </span>-o<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.spec.ts&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+
+<span class="c1"># CI workflows</span>
+ls<span class="w"> </span>.github/workflows/
+</code></pre>
+</div>
+
+<h3 id="performance-core-web-vitals">Performance (Core Web Vitals)</h3>
+
+<div class="codehilite">
+<pre><span></span><code>npx<span class="w"> </span>@lhci/cli@latest<span class="w"> </span>autorun<span class="w"> </span>--collect.url<span class="o">=</span>https://prod-url.com
+<span class="c1"># LCP p75 target: &lt;2.5s ; INP p75 &lt;200ms ; CLS p75 &lt;0.1</span>
+</code></pre>
+</div>
+
+<h2 id="step-3-quality-audit-1-2h">Step 3: quality audit (1-2h)</h2>
+
+<ol>
+<li>Open <code>templates/quality.md</code> and copy it to <code>results/YYYY-MM-DD/quality/quality-audit.md</code>.</li>
+<li>Fill in each of the 8 ISO 25010 characteristics with:
+<ul>
+<li>Score 0-5</li>
+<li>3-5 evidence entries (E-NNN)</li>
+<li>2-3 findings with concrete fixes</li>
+</ul></li>
+<li>Answer the mandatory questions (end of template).</li>
+<li>Write findings to <code>consolidated/findings-matrix.csv</code> with <code>audit_type=quality</code>.</li>
+<li>Write the action plan in its designated section.</li>
+</ol>
+
+<h2 id="step-4-complexity-audit-1-2h">Step 4: complexity audit (1-2h)</h2>
+
+<ol>
+<li>Open <code>templates/complexity.md</code> and copy it to the day's folder.</li>
+<li>List the top 10 files by LOC.</li>
+<li>Count Function Points (simplified IFPUG: EI+EO+EQ+ILF+EIF with average weights 4/5/4/10/7).</li>
+<li>Classify each dimension (code / functional / architectural / size / temporal) as low/medium/high/very high.</li>
+<li>Top 3 concrete hotspots (file + reason).</li>
+<li>Answers to the 5 mandatory questions.</li>
+<li>Findings in <code>findings-matrix.csv</code> with <code>audit_type=complexity</code>.</li>
+</ol>
+
+<h2 id="step-5-security-audit-2-3h">Step 5: security audit (2-3h)</h2>
+
+<p>The most time-consuming step because it requires manual threat modeling.</p>
+
+<ol>
+<li>Open <code>templates/security.md</code>.</li>
+<li><strong>STRIDE per critical component</strong> (auth, session, payment, file upload, admin actions):
+<ul>
+<li>Spoofing: how is it prevented?</li>
+<li>Tampering: is integrity guaranteed?</li>
+<li>Repudiation: is there an audit log?</li>
+<li>Info disclosure: is sensitive data protected?</li>
+<li>DoS: is rate limiting in place?</li>
+<li>Elevation of privilege: layered gates?</li>
+</ul></li>
+<li><strong>OWASP ASVS Level 1 checklist</strong> (minimum):
+<ul>
+<li>V2 Authentication</li>
+<li>V3 Session Management</li>
+<li>V7 Error Handling &amp; Logging</li>
+<li>V8 Data Protection</li>
+<li>V9 Communication</li>
+<li>V14 Configuration</li>
+</ul></li>
+<li><strong>LGPD compliance</strong> (Brazil's General Data Protection Law):
+<ul>
+<li>Legal basis documented?</li>
+<li>DPO designated?</li>
+<li>DSAR (right of access/deletion) implemented?</li>
+<li>Data retention defined?</li>
+</ul></li>
+<li><strong>Dep scan + secrets scan</strong> already run in Step 2.</li>
+<li>Findings with severity (CRITICAL/HIGH/MEDIUM/LOW) + optional CVSS in <code>findings-matrix.csv</code> with <code>audit_type=security</code>.</li>
+</ol>
+
+<h2 id="step-6-consolidation-1h">Step 6: consolidation (1h)</h2>
+
+<ol>
+<li>Open <code>consolidated/findings-matrix.csv</code> - it should already have findings from the previous 3 steps.</li>
+<li>Calculate <code>priority_score</code> for each row (formula in <code>00-meta-framework.md</code>).</li>
+<li>Fill in <code>consolidated/executive-summary.md</code> (C-level, 1-2 pages).</li>
+<li>Generate <code>consolidated/heatmap.md</code> (mermaid or ASCII).</li>
+<li>Fill in <code>consolidated/action-plan.md</code> divided into short/medium/long term based on priority_score.</li>
+<li>Immutable snapshot: copy everything from <code>consolidated/</code> to <code>results/YYYY-MM-DD/consolidated/</code>.</li>
+</ol>
+
+<h2 id="step-7-presentation-30-min">Step 7: presentation (30 min)</h2>
+
+<ol>
+<li>Open the executive summary in a meeting with stakeholders.</li>
+<li>Highlight top 5 risks + top 5 immediate actions.</li>
+<li>Agree on owners and SLA for P0 items.</li>
+<li>Create issues in the tracker (Jira/Linear/GitHub) pointing to findings in the matrix.</li>
+</ol>
+
+<h2 id="step-8-temporal-tracking-5-min">Step 8: temporal tracking (5 min)</h2>
+
+<ol>
+<li>Log key metrics to <code>history/metrics.jsonl</code> (one JSON line per run).</li>
+<li>On the next audit, run a diff against the previous line - metrics can only stabilize or improve.</li>
+</ol>
+
+<h2 id="final-checklist">Final checklist</h2>
+
+<p>Before closing an audit, confirm:</p>
+
+<ul>
+<li>[ ] <code>02-evidence-catalog.md</code> has all referenced evidence entries</li>
+<li>[ ] Each finding references at least 1 evidence entry</li>
+<li>[ ] <code>findings-matrix.csv</code> has priority_score calculated for all rows</li>
+<li>[ ] No finding is missing a <code>fix_summary</code></li>
+<li>[ ] <code>executive-summary.md</code> is 2 pages or fewer</li>
+<li>[ ] Snapshot in <code>results/YYYY-MM-DD/</code> is identical to <code>consolidated/</code> at that moment</li>
+<li>[ ] New line added to <code>history/metrics.jsonl</code></li>
+<li>[ ] Issues created in the tracker for the top 10</li>
+</ul>
+
+<h2 id="recommended-tools">Recommended tools</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Open source</th>
+  <th>Paid/SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Code complexity</td>
+  <td><code>lizard</code>, <code>radon</code> (py), SonarQube Community</td>
+  <td>SonarCloud</td>
+</tr>
+<tr>
+  <td>Cognitive complexity</td>
+  <td><code>eslint-plugin-sonarjs</code></td>
+  <td>SonarCloud</td>
+</tr>
+<tr>
+  <td>Dep scan</td>
+  <td><code>npm audit</code>, <code>pip-audit</code>, OSV</td>
+  <td>Snyk, Dependabot</td>
+</tr>
+<tr>
+  <td>Secrets</td>
+  <td><code>trufflehog</code>, <code>gitleaks</code></td>
+  <td>GitGuardian</td>
+</tr>
+<tr>
+  <td>SAST</td>
+  <td><code>semgrep</code></td>
+  <td>Checkmarx, Veracode</td>
+</tr>
+<tr>
+  <td>DAST</td>
+  <td>OWASP ZAP</td>
+  <td>Burp Suite</td>
+</tr>
+<tr>
+  <td>UX performance</td>
+  <td>Lighthouse CI</td>
+  <td>WebPageTest, Speedcurve</td>
+</tr>
+<tr>
+  <td>A11y</td>
+  <td>axe-core, pa11y</td>
+  <td>Deque</td>
+</tr>
+<tr>
+  <td>DORA</td>
+  <td><code>git log</code> manual</td>
+  <td>DX, LinearB, Swarmia</td>
+</tr>
+<tr>
+  <td>Observability</td>
+  <td>OpenTelemetry + Grafana</td>
+  <td>Datadog, New Relic, Sentry</td>
+</tr>
+</tbody>
+</table>
+
+<footer><span>Docs &middot; generated from 01-onboarding.md</span><span>Markdown &rarr; HTML</span></footer>
+</div></body></html>
