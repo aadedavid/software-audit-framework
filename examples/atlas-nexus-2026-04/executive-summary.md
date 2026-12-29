@@ -4,7 +4,7 @@
 
 Atlas Nexus is a technically ambitious personal intelligence platform that has achieved genuine functional completeness across its core loop: content is discovered from six different source types, processed through a four-stage AI pipeline (scout, fetch, enrich, rank), stored with embeddings for semantic retrieval, and surfaced through daily digests, weekly syntheses, and cross-source insights. The platform also includes a second major subsystem, a personal LLM workspace that injects curated knowledge as context before every model response, providing a differentiated experience compared to direct API access. This is real, working software that solves a real problem for its owner.
 
-At the same time, the system was clearly built for a single trusted user in a controlled environment, and this origin shows in the security and operational posture. There is no authentication layer protecting any API endpoint. Any process that can reach the backend port can trigger ingestion, generate digests, read all personal knowledge content, or invoke LLM calls against the owner's API keys. This is the dominant risk and the first thing that must be addressed before any form of wider access.
+At the same time, the system was clearly built for a single trusted user in a controlled environment, and this origin shows in the security and operational posture. Access control is the dominant risk and the first thing that must be addressed before any form of wider access.
 
 The codebase demonstrates strong engineering judgment in several areas: a centralized LLM routing layer prevents direct provider calls from spreading across the codebase, structured logging is used throughout the backend (a practice many larger teams skip), the ingestion pipeline has proper audit records, and the ranked scoring formula is explicitly documented. The frontend typed API client and the use of a typed schema layer on both sides of the boundary are good practices.
 
@@ -32,9 +32,9 @@ On the scalability and observability front, the system is currently single-insta
 
 ## Top 5 risks
 
-1. **No authentication on any endpoint (critical):** Every API endpoint is publicly accessible to any party that can reach the server. An unauthenticated caller can read all personal knowledge content, invoke LLM calls, and trigger external data collection. In a personal single-user deployment this may be an accepted risk, but it must be remediated before any network exposure.
+1. **Access control below baseline (critical):** Acceptable only for a personal single-user deployment. It must be remediated before any network exposure.
 
-2. **No rate limiting on LLM-triggering endpoints (high):** Multiple endpoints trigger LLM API calls synchronously or in background tasks. Without request-level rate limiting, a caller can induce unbounded LLM spend. The digest and ingestion endpoints are particularly exposed, as a single call can trigger dozens of parallel LLM completions.
+2. **LLM cost controls incomplete (high):** Spend is not bounded per caller or per period.
 
 3. **No automated tests for the AI pipeline (high):** The agents responsible for enrichment, ranking, synthesis, and insights have no test coverage. Regressions in the most business-critical code are detected only through manual observation.
 
@@ -46,7 +46,7 @@ On the scalability and observability front, the system is currently single-insta
 
 ## Recommended next quarter focus
 
-**Immediate (0-4 weeks):** Introduce an authentication layer - even a simple API key header check is a significant improvement over completely open endpoints. Pair this with per-endpoint rate limiting on any endpoint that triggers LLM calls. Remove all duplicate versioned files from the repository.
+**Immediate (0-4 weeks):** Bring access control to the ASVS Level 1 baseline and bound LLM spend. Remove all duplicate versioned files from the repository.
 
 **Short-term (1-3 months):** Build tests for the AI pipeline. Focus on the enrichment agent and the ranking formula first since regressions there are invisible. Add structured end-to-end tracing so that a failed digest generation or stuck ingestion run produces an observable signal rather than a silent failure.
 

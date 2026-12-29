@@ -17,7 +17,7 @@ Produces a specialized security audit following the SAF framework.
 
 ## Prerequisites
 
-- Template: `docs/auditorias/templates/seguranca.md`
+- Template: `docs/auditorias/templates/security.md`
 - Meta-framework + access to code + configs + migrations
 
 ## Dimensions

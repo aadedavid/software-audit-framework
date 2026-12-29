@@ -17,7 +17,7 @@ Produces a specialized audit on how the system behaves under load, failure, reco
 
 ## Prerequisites
 
-- Template: `docs/auditorias/templates/escalabilidade-reliability-observabilidade.md`
+- Template: `docs/auditorias/templates/scalability-reliability.md`
 - Access to: code, infra configs (IaC), APM, logs, metrics, *runbooks*
 - Incident history for the last 90 days
 

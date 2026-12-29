@@ -28,12 +28,12 @@ However, the system has several gaps that keep it in Beta rather than Initial Pr
 
 4. **Secrets in environment variables with no rotation policy**: API keys for multiple providers and the database are loaded from environment variables with no documented rotation cadence, no secret scanning in CI, and no principle-of-least-privilege applied to service tokens.
 
-5. **Dashboard has no authentication**: The Next.js dashboard fetches live pipeline data and renders it publicly. There is no authentication middleware protecting the dashboard routes, meaning anyone with the deployment URL can read the full pipeline state.
+5. **Administrative interface access control**: Below baseline at audit time. Specifics are omitted here.
 
 ## Recommended next-quarter focus
 
 - Introduce structured logging with a centralized log sink and at least one automated alert on error spikes or stuck background loops
 - Implement rate limiting at the messaging channel layer (per-user and per-session token caps independent of the budget monitor)
-- Add authentication to the dashboard (even basic auth or IP allowlist) as a minimum before exposing it to any non-admin audience
+- Harden access control on the administrative interface before exposing it to any non-admin audience
 - Migrate the deploy guard confirmation state to the database rather than process memory to survive restarts
 - Define and document a formal incident response procedure, even a lightweight one-person runbook covering the most likely failure modes

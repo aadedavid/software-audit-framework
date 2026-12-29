@@ -2,9 +2,10 @@
 
 Real-world case studies demonstrating SAF audits on actual systems. Each case study includes an executive summary, per-axis scores, heatmap, and action plan, with all sensitive details (file paths, vulnerability specifics, credentials, internal routes) redacted.
 
-## Coming in v3.2 / v4 H1
+## Case studies
 
-- One open-source case study (anonymized) showing a complete SAF audit run on a small to medium OSS project. Includes scoring rationale, top findings, and a multi-horizon action plan.
+- [AI Builder OS (April 2026)](ai-builder-os-2026-04/README.md): 47/100, Beta tier.
+- [Atlas Nexus (April 2026)](atlas-nexus-2026-04/README.md): 38.6/100, Beta tier.
 
 ## Contributing a case study
 
