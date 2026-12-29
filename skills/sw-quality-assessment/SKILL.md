@@ -62,13 +62,13 @@ Spawn Opus agents in parallel (one per audit), each referencing the correspondin
 
 | # | Audit | Agent | Template |
 |---|---|---|---|
-| 1 | Quality | `/audit-quality` | `docs/auditorias/templates/qualidade.md` |
-| 2 | Complexity | `/audit-complexity` | `docs/auditorias/templates/complexidade.md` |
-| 3 | Security | `/audit-security` | `docs/auditorias/templates/seguranca.md` |
+| 1 | Quality | `/audit-quality` | `docs/auditorias/templates/code-quality.md` |
+| 2 | Complexity | `/audit-complexity` | `docs/auditorias/templates/complexity.md` |
+| 3 | Security | `/audit-security` | `docs/auditorias/templates/security.md` |
 | 4 | Performance | `/audit-performance` | `docs/auditorias/templates/performance.md` |
-| 5 | Scalability / reliability / observability | `/audit-scalability` | `docs/auditorias/templates/escalabilidade-reliability-observabilidade.md` |
+| 5 | Scalability / reliability / observability | `/audit-scalability` | `docs/auditorias/templates/scalability-reliability.md` |
 | 6 | Mobile (if applicable) | `/audit-mobile` | `docs/auditorias/templates/mobile.md` |
-| 7 | Traceability (if FE+BE coupled / 5+ modules) | `/audit-traceability` | `docs/auditorias/templates/rastreabilidade.md` |
+| 7 | Traceability (if FE+BE coupled / 5+ modules) | `/audit-traceability` | `docs/auditorias/templates/traceability-matrix.md` |
 
 Each agent fills `resultados/YYYY-MM-DD/<audit>/auditoria-<audit>.md` + appends findings to `resultados/YYYY-MM-DD/consolidado/matriz-achados.csv`.
 

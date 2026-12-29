@@ -8,13 +8,13 @@ Three horizons aligned with the SAF remediation model. Items are described as ca
 
 These items block any form of external access or team expansion.
 
-- **Introduce API authentication:** Add a lightweight authentication layer to the API surface. For a single-user personal tool, a static API key checked via a header dependency is a significant improvement over the fully open current state. Document the mechanism and store the key via the existing secrets management approach.
+- **Bring access control to the ASVS Level 1 baseline:** Start with the simplest mechanism that fits a single-user tool, and document it.
 
-- **Add rate limiting on AI-triggering endpoints:** Introduce per-IP or per-key rate limits on any endpoint that invokes LLM inference. Prioritize the endpoints that trigger batch ingestion and digest generation, as these can invoke the largest number of concurrent LLM calls.
+- **Bound LLM spend:** Add limits per caller and per period to every operation that invokes LLM inference.
 
 - **Remove duplicate versioned files from the repository:** Clean up the accumulation of duplicate module files left over from parallel worktree development sessions. Ensure the merge protocol is followed so that only one authoritative version of each module exists going forward.
 
-- **Add SSRF validation on user-configurable webhook URLs:** Before making outbound HTTP calls to user-supplied webhook URLs, validate that the target is not a private or loopback address.
+- **Validate external input to outbound integrations:** Apply the standard OWASP controls for this class of issue.
 
 ---
 

@@ -16,17 +16,17 @@
 
 The following categories represent the highest-impact clusters of findings. Descriptions are paraphrased; no specific file paths, code, or configuration details are included.
 
-### 1. Absent authentication and authorization (Critical + High)
+### 1. Access control (Critical + High)
 
-The platform exposes its full API surface with no authentication mechanism. All endpoints, including those that retrieve personal knowledge content, trigger AI inference calls, and configure delivery webhooks, can be accessed by any unauthenticated caller with network access to the server. This is the single most important remediation item and blocks any expansion of user access beyond the single-user local deployment scenario. Subfindings include the absence of both authentication and authorization checks, and the risk of elevated privilege through unprotected administrative operations.
+Access control does not meet the ASVS Level 1 baseline for anything beyond a single-user local deployment. This is the most important remediation item. Specifics were shared with the system owner and are omitted here.
 
 ### 2. Uncontrolled LLM cost exposure (High)
 
-Multiple endpoints trigger LLM API calls, either synchronously or via fire-and-forget background tasks. Without per-request or per-period rate limiting, a caller can induce a large number of concurrent LLM completions, resulting in unbounded API spend. The digest generation endpoint, the ingestion pipeline, and the personal LLM workspace are all affected. This is compounded by the absence of authentication (any external caller can trigger these endpoints). No per-user, per-IP, or per-endpoint rate limits were found.
+Cost controls around LLM calls are incomplete, so spend is not bounded per caller or per period. Specifics are omitted here.
 
 ### 3. AI-specific risk surface in the personal LLM workspace (High)
 
-The personal LLM workspace accepts arbitrary user messages that are combined with knowledge-base context and injected into model prompts. No documented mitigation strategy for prompt injection was found. Additionally, the workspace's model-routing logic (which delegates to different providers based on model name format) has no documented security review of how externally-supplied model identifiers are validated before being used in provider dispatch. The webhook delivery feature accepts user-configured URLs without SSRF validation.
+No documented mitigation strategy for prompt injection was found in the personal LLM workspace, and the handling of external input to integrations has not had a security review. Specifics are omitted here.
 
 ### 4. Observability and operational readiness gaps (High + Medium)
 

@@ -17,7 +17,7 @@ Produces a specialized quality audit following the SAF framework.
 ## Prerequisites
 
 - Read `docs/auditorias/00-meta-framework.md` (scales + rubric)
-- Template: `docs/auditorias/templates/qualidade.md`
+- Template: `docs/auditorias/templates/code-quality.md`
 - Access to code, CI/CD workflows, prod metrics if available
 
 ## Flow

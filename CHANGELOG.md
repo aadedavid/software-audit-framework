@@ -7,6 +7,17 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- `bootstrap/init-saf.sh` failed after `install-skills.sh` because it looked for templates in a skill folder that has none. It now copies them from the clone.
+- The scaffold is created in `docs/auditorias/`, the path that the skills and `INSTALL.md` already use.
+- Skills point to the template file names that exist in `templates/`.
+
+### Added
+- `AGENTS.md` with the working rules for AI agents.
+
+### Changed
+- Case studies in `examples/` now follow the redaction checklist in `examples/README.md`.
+
 ### Planned for v4 (H2, 2026-05 to 2026-07)
 - 12-axis SAF 360 Score formally implemented across all skills
 - 3 new audit skills: `audit-spec-alignment`, `audit-operational-readiness`, `audit-delivery-devex`

@@ -16,9 +16,9 @@
 
 The system has no uptime monitoring, no centralized log aggregation, no alerting rules, and no SLO dashboards. Background agents and scheduled loops can fail silently. Execution traces are written to the database but are not surfaced in any alerting or on-call workflow. A failure in production is discovered only when the operator notices missing output.
 
-### 2. Unauthenticated administrative interface (High)
+### 2. Administrative interface access control (High)
 
-The web dashboard that displays the full pipeline state, including all active ideas, statuses, and build progress, is deployed publicly without authentication. Any party with the deployment URL has read access to the complete pipeline. This compounds the exposure of project configuration data.
+At the time of the audit, access control on the administrative interface was below baseline. It was reported to the system owner. Specifics are omitted here.
 
 ### 3. Missing rate limiting at the channel interface (High)
 

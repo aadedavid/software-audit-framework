@@ -24,7 +24,7 @@ Founding principle (the lesson that originated this skill): **bug analysis is tr
 ## Prerequisites
 
 - Read `docs/auditorias/00-meta-framework.md` (scales + rubric + priority_score)
-- Template: `docs/auditorias/templates/rastreabilidade.md` (copied from `~/.claude/skills/saf-templates/` on bootstrap)
+- Template: `docs/auditorias/templates/traceability-matrix.md` (copied from `~/.claude/skills/saf-templates/` on bootstrap)
 - Access to FE + BE code + migrations/schema
 
 ## Flow in 5 steps

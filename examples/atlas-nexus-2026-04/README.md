@@ -38,7 +38,7 @@ Atlas Nexus is a personal intelligence operating system designed for high-agency
 | Mobile | N/A (web platform) | N/A |
 | Completeness / maturity | 38% — Beta tier | High |
 
-**SAF maturity tier: Beta.** The system delivers end-to-end value on the happy path and demonstrates genuine architectural care, but lacks authentication, rate limiting, observability infrastructure, and the operational readiness expected for production serving of external users.
+**SAF maturity tier: Beta.** The system delivers end-to-end value on the happy path and demonstrates genuine architectural care, but lacks the access control, observability infrastructure, and the operational readiness expected for production serving of external users.
 
 ## Method statement
 

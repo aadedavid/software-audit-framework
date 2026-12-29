@@ -19,7 +19,7 @@ Answers the single question: **"how complete and mature is this system?"** with 
 
 - Ideally have run the 6 prior audits (quality, complexity, security, performance, scalability, mobile) - this skill aggregates their scores.
 - If not available, runs standalone on its NEW dimensions (docs, legal, commercial, operational, team).
-- Template: `docs/auditorias/templates/completude.md`
+- Template: `docs/auditorias/templates/completeness.md`
 
 ## Dimensions evaluated (17 + aggregators)
 

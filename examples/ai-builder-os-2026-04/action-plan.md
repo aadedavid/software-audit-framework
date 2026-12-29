@@ -2,7 +2,7 @@
 
 ## Horizon 1: must-fix (0-4 weeks)
 
-1. **Add authentication to the administrative dashboard** - Introduce at minimum a server-side auth check (shared secret, OAuth provider, or IP allowlist) before any dashboard route is rendered. No pipeline data should be publicly accessible.
+1. **Harden access control on the administrative interface** - Require a server-side check before any route is rendered.
 
 2. **Implement per-user rate limiting at the channel interface** - Add a per-user token budget gate that runs before any LLM call is dispatched, independent of the global budget monitor. This prevents a single session from exhausting shared capacity.
 

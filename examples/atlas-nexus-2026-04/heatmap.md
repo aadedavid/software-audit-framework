@@ -22,7 +22,7 @@ Each cell shows the count of findings at that severity level for the given axis.
 | Operational risk | High |
 | Security maturity | Low-adequate |
 
-The single Critical finding (absent authentication on all endpoints) elevates the operational risk to High regardless of the count of High findings. Once authentication is in place, the risk profile drops to Moderate.
+The single Critical finding (access control) elevates the operational risk to High regardless of the count of High findings. Once access control is in place, the risk profile drops to Moderate.
 
 ---
 

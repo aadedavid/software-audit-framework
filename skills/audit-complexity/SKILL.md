@@ -16,7 +16,7 @@ Produces a specialized complexity audit following the SAF framework.
 
 ## Prerequisites
 
-- Template: `docs/auditorias/templates/complexidade.md`
+- Template: `docs/auditorias/templates/complexity.md`
 - Source code accessible for inspection
 - Meta-framework: `docs/auditorias/00-meta-framework.md`
 

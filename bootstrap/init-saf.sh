@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 # init-saf.sh — Initialize SAF structure in any project
 #
-# Usage: curl -fsSL https://raw.githubusercontent.com/aadedavid/software-audit-framework/main/bootstrap/init-saf.sh | bash
-# Or: bash init-saf.sh (if cloned locally)
+# Usage, from a clone of the SAF repo:
+#   bash bootstrap/init-saf.sh /path/to/your/project
 
 set -euo pipefail
 
 PROJETO_DIR="${1:-$(pwd)}"
-TARGET="$PROJETO_DIR/docs/audits"
+TARGET="$PROJETO_DIR/docs/auditorias"
+
+# Templates and docs come from the clone this script lives in.
+SOURCE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." && pwd)"
+if [ ! -d "$SOURCE/templates" ] || [ ! -f "$SOURCE/docs/00-meta-framework.md" ]; then
+  echo "! SAF templates not found at $SOURCE. Clone the repo and run the script from the clone:"
+  echo "  git clone https://github.com/aadedavid/software-audit-framework.git"
+  exit 1
+fi
 
 if [ -d "$TARGET" ]; then
   echo "! SAF already exists at $TARGET. Aborting to avoid overwrite."
@@ -16,23 +24,11 @@ if [ -d "$TARGET" ]; then
 fi
 
 echo "> Creating SAF structure at $TARGET..."
-mkdir -p "$TARGET"/{templates,consolidated,adrs,history,results}
+mkdir -p "$TARGET"/{templates,consolidado,adrs,historico,resultados}
 
-# Detect template source
-if [ -d "$HOME/.claude/skills/saf-templates" ]; then
-  SOURCE="$HOME/.claude/skills/saf-templates"
-  echo "> Using templates from Claude Code at $SOURCE"
-elif [ -d "$(dirname "$0")/.." ]; then
-  SOURCE="$(cd "$(dirname "$0")/.." && pwd)"
-  echo "> Using local templates at $SOURCE"
-else
-  echo "! Templates not found. Install Claude Code or clone the SAF repo."
-  exit 1
-fi
-
-cp "$SOURCE"/*.md "$TARGET/"
+cp "$SOURCE"/docs/0*.md "$TARGET/"
 cp -r "$SOURCE/templates/"* "$TARGET/templates/"
-touch "$TARGET/history/metrics.jsonl"
+touch "$TARGET/historico/metrics.jsonl"
 cat > "$TARGET/adrs/README.md" <<'MDEOF'
 # Architecture Decision Records
 

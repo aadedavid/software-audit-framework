@@ -43,17 +43,17 @@ Top findings by severity:
 **Score: 2 / 5 — Basic**
 **Confidence: High**
 
-This is the weakest dimension and the highest business risk. The OWASP ASVS Level 1 minimum requires authentication on all API endpoints. The system has none. Every endpoint, including those that trigger LLM calls, read personal knowledge content, manage webhook URLs, and control content ingestion, is open to any unauthenticated caller. This is a critical finding.
+This is the weakest dimension and the highest business risk. Access control does not meet the OWASP ASVS Level 1 baseline, which is a critical finding. Specifics are omitted here.
 
 Positive security practices exist: secrets are loaded via a typed configuration system and never hardcoded; the gitignore correctly excludes environment files; the Telegram webhook validates a shared secret (a correct pattern); CORS is configured to a specific whitelist of origins; and the main orchestration and NEXUS gateway code uses try/except boundaries that prevent unhandled exceptions from leaking stack traces.
 
-The AI-specific risk surface is notable: there is no rate limiting on endpoints that invoke LLM providers, meaning a caller can trigger unbounded concurrent LLM completions. The NEXUS chat workspace accepts user messages that are injected into LLM prompts alongside knowledge-base context; there is no documented prompt injection mitigation strategy. Cost runaway from unprotected LLM endpoints is a concrete risk.
+The AI-specific risk surface is notable: LLM cost controls are incomplete and there is no documented prompt injection mitigation strategy.
 
 Top findings by severity:
-- Critical: No authentication or authorization on any API endpoint
-- High: No rate limiting on LLM-triggering endpoints (unbounded cost exposure)
+- Critical: Access control below the ASVS Level 1 baseline
+- High: LLM cost controls incomplete
 - High: No documented prompt injection mitigation in the personal LLM workspace
-- Medium: Webhook delivery accepts arbitrary URLs without SSRF (server-side request forgery) validation
+- Medium: Input validation gap in an outbound integration
 - Medium: CORS allows wildcard subdomain pattern for a cloud deployment platform, which is broad
 
 ---

@@ -38,10 +38,10 @@ Key findings:
 **Score: 2.0 / 5**
 **Confidence: High**
 
-The security picture is mixed. On the positive side, the system has a meaningful RBAC implementation with three role levels, a double-confirmation guard for production deploys, an irreversibility scoring system that gates L3/L4 actions, and environment-variable-based secret management (secrets are not hardcoded). However, several material gaps exist. The messaging channel interface has no rate limiting at the bot layer, relying entirely on the operator's allow-list to prevent abuse. There is no prompt injection defense documented or implemented (noted as a future task requiring external infrastructure). The dashboard has no authentication. The deploy guard stores confirmation state in process memory rather than a persistent store, creating a TOCTOU window across restarts. No secret scanning runs in CI, and there is no documented rotation cadence for long-lived tokens. LGPD compliance is absent: no privacy policy, no data subject access procedure, no documented data retention policy.
+The security picture is mixed. On the positive side, the system has a meaningful RBAC implementation with three role levels, a double-confirmation guard for production deploys, an irreversibility scoring system that gates L3/L4 actions, and environment-variable-based secret management (secrets are not hardcoded). However, several material gaps exist. The messaging channel interface has no rate limiting at the bot layer, relying entirely on the operator's allow-list to prevent abuse. There is no prompt injection defense documented or implemented (noted as a future task requiring external infrastructure). The deploy guard stores confirmation state in process memory rather than a persistent store, creating a TOCTOU window across restarts. No secret scanning runs in CI, and there is no documented rotation cadence for long-lived tokens. LGPD compliance is absent: no privacy policy, no data subject access procedure, no documented data retention policy.
 
 Key findings:
-- High: dashboard accessible without authentication, exposing full pipeline state
+- High: administrative interface access control below baseline at audit time
 - High: no rate limiting at the messaging interface layer; API spend risk if allowlist misconfigured
 - High: prompt injection defenses absent; explicitly deferred to future infrastructure
 - Medium: deploy guard confirmation state is volatile (process memory), not persisted across restarts
@@ -90,7 +90,7 @@ The project demonstrates strong completeness on the dimensions that the operator
 
 Key findings:
 - High: no legal or privacy documentation; not suitable for external users
-- High: no dashboard authentication; pipeline data is publicly accessible
+- High: administrative interface access control below baseline at audit time
 - Medium: no CHANGELOG, semver, or release notes process; version history is implicit in git
 - Medium: testing pyramid is inverted (strong unit evals, no integration/E2E automation)
 - Low: bus factor is 1 across all domains; no documented onboarding procedure for a second contributor

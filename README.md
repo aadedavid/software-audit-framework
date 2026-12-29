@@ -1,7 +1,6 @@
 # software-audit-framework
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![SAF Score](https://img.shields.io/badge/SAF%20Score-placeholder-blue)
 ![GitHub Stars](https://img.shields.io/github/stars/aadedavid/software-audit-framework?style=social)
 
 ## Scanners find issues. SAF explains readiness.
@@ -24,7 +23,7 @@ The first evidence-based, AI-runnable audit framework that turns 12 axes of frag
 
 ## What SAF audits
 
-### Current audits (v3.1, available now)
+### Current audits (v3.5, available now)
 
 | Skill | Focus | Typical stakeholder |
 |---|---|---|
@@ -129,9 +128,12 @@ SAF is the only open-source framework that crosses code, delivery, product, lega
 
 ## Repo structure
 
+Items marked `[v4 ...]` are planned and are not in the repo yet.
+
 ```
 software-audit-framework/
 ├── README.md
+├── AGENTS.md                            working rules for AI agents
 ├── LICENSE                              MIT
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md                   Contributor Covenant 2.1
@@ -144,7 +146,7 @@ software-audit-framework/
 │   ├── 03-saf-360-score.md              [v4 H2] 12 axes, formula, axis-to-skill map
 │   ├── 04-archetype-weights.md          [v4 H2] per-axis weights for 5 archetypes
 │   ├── 05-confidence-model.md           [v4 H3] low/medium/high evidence confidence
-│   └── adr/                             architectural decision records
+│   └── standards/                       agentic readiness and other references
 ├── templates/
 │   ├── code-quality.md                  ISO/IEC 25010
 │   ├── complexity.md                    McCabe + Cognitive + Function Points
@@ -162,14 +164,15 @@ software-audit-framework/
 │   ├── findings-matrix.csv
 │   └── action-plan.md
 ├── bootstrap/
-│   ├── init-saf.sh                      creates docs/audits/ scaffold in target repo
+│   ├── init-saf.sh                      creates docs/auditorias/ scaffold in target repo
 │   └── github-action-saf.yml            [v4 H3] continuous auditing on PRs
 ├── skills/
 │   ├── saf/                             master orchestrator (renamed from sw-quality-assessment in v4)
 │   ├── saf-lite/                        [v4 H3]
 │   └── audit-*/                         one directory per audit skill
 └── examples/
-    ├── anonymized-saas-2026-04/         first public case study (anonymized SaaS audit)
+    ├── ai-builder-os-2026-04/           case study
+    ├── atlas-nexus-2026-04/             case study
     ├── oss-library-mid-2026-06/         [v4 H2]
     └── indie-product-2026-09/           [v4 H3]
 ```
@@ -181,10 +184,10 @@ software-audit-framework/
 ```bash
 git clone https://github.com/aadedavid/software-audit-framework.git
 cd software-audit-framework
-bash bootstrap/init-saf.sh
+bash bootstrap/init-saf.sh /path/to/your/project
 ```
 
-This creates a `docs/audits/` directory in your target repo with all templates, the meta-framework, and the evidence catalog scaffold.
+This creates a `docs/auditorias/` directory in your target repo with all templates, the meta-framework, and the evidence catalog scaffold.
 
 ### Run via Claude Code
 
@@ -210,11 +213,11 @@ Individual audits can be run standalone:
 
 ### Manual workflow
 
-1. Run `bash bootstrap/init-saf.sh` inside your target repo
-2. Read `docs/audits/00-meta-framework.md` (scales, rubric, priority score formula)
-3. Follow `docs/audits/01-onboarding.md` (8-step checklist)
+1. Run `bash bootstrap/init-saf.sh /path/to/your/project` from this clone
+2. Read `docs/auditorias/00-meta-framework.md` (scales, rubric, priority score formula)
+3. Follow `docs/auditorias/01-onboarding.md` (8-step checklist)
 4. Fill each template with numbered evidence references
-5. Consolidate results in `docs/audits/results/YYYY-MM-DD/consolidated/`
+5. Consolidate results in `docs/auditorias/resultados/YYYY-MM-DD/`
 
 ---
 
